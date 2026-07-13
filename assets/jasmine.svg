@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true">
+  <defs>
+    <radialGradient id="petalG" cx="50%" cy="90%" r="70%">
+      <stop offset="0%" stop-color="#FFFEF2"/>
+      <stop offset="60%" stop-color="#F8F2DC"/>
+      <stop offset="100%" stop-color="#EDE0B8"/>
+    </radialGradient>
+    <radialGradient id="centerG" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#F5D590"/>
+      <stop offset="60%" stop-color="#E8B86D"/>
+      <stop offset="100%" stop-color="#C9923A"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g transform="translate(40,40)">
+    <!-- 5 petals -->
+    <ellipse cx="0" cy="-18" rx="8" ry="14" fill="url(#petalG)" stroke="#DDD498" stroke-width="0.5" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-18" rx="8" ry="14" fill="url(#petalG)" stroke="#DDD498" stroke-width="0.5" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-18" rx="8" ry="14" fill="url(#petalG)" stroke="#DDD498" stroke-width="0.5" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-18" rx="8" ry="14" fill="url(#petalG)" stroke="#DDD498" stroke-width="0.5" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-18" rx="8" ry="14" fill="url(#petalG)" stroke="#DDD498" stroke-width="0.5" transform="rotate(288)"/>
+    <!-- Petal veins -->
+    <line x1="0" y1="-8" x2="0" y2="-30" stroke="#DDD498" stroke-width="0.4" opacity="0.6" transform="rotate(0)"/>
+    <line x1="0" y1="-8" x2="0" y2="-30" stroke="#DDD498" stroke-width="0.4" opacity="0.6" transform="rotate(72)"/>
+    <line x1="0" y1="-8" x2="0" y2="-30" stroke="#DDD498" stroke-width="0.4" opacity="0.6" transform="rotate(144)"/>
+    <line x1="0" y1="-8" x2="0" y2="-30" stroke="#DDD498" stroke-width="0.4" opacity="0.6" transform="rotate(216)"/>
+    <line x1="0" y1="-8" x2="0" y2="-30" stroke="#DDD498" stroke-width="0.4" opacity="0.6" transform="rotate(288)"/>
+    <!-- Leaves between petals -->
+    <ellipse cx="0" cy="-26" rx="4" ry="7" fill="#7AAB5A" opacity="0.45" transform="rotate(36)"/>
+    <ellipse cx="0" cy="-26" rx="4" ry="7" fill="#7AAB5A" opacity="0.45" transform="rotate(108)"/>
+    <ellipse cx="0" cy="-26" rx="4" ry="7" fill="#7AAB5A" opacity="0.45" transform="rotate(180)"/>
+    <ellipse cx="0" cy="-26" rx="4" ry="7" fill="#7AAB5A" opacity="0.45" transform="rotate(252)"/>
+    <ellipse cx="0" cy="-26" rx="4" ry="7" fill="#7AAB5A" opacity="0.45" transform="rotate(324)"/>
+    <!-- Center disc -->
+    <circle cx="0" cy="0" r="9" fill="url(#centerG)" filter="url(#glow)"/>
+    <circle cx="0" cy="0" r="5.5" fill="#F5D590" opacity="0.7"/>
+    <!-- Stamens -->
+    <circle cx="0" cy="-3" r="1.2" fill="#A07020"/>
+    <circle cx="2.8" cy="1.5" r="1.2" fill="#A07020"/>
+    <circle cx="-2.8" cy="1.5" r="1.2" fill="#A07020"/>
+  </g>
+</svg>

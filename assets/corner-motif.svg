@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" aria-hidden="true">
+  <defs>
+    <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8B86D"/>
+      <stop offset="100%" stop-color="#C9923A"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#cg)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer frame lines -->
+    <path d="M6 6 L134 6" stroke-width="1.8" opacity="0.9"/>
+    <path d="M6 6 L6 134" stroke-width="1.8" opacity="0.9"/>
+    <path d="M16 16 L70 16" stroke-width="1" opacity="0.6"/>
+    <path d="M16 16 L16 70" stroke-width="1" opacity="0.6"/>
+    <!-- Corner bracket -->
+    <path d="M6 6 L30 6 L30 10 L10 10 L10 30 L6 30 Z" fill="url(#cg)" opacity="0.5" stroke="none"/>
+    <!-- Eight-pointed star (center of motif) -->
+    <g transform="translate(42,42)">
+      <!-- Outer star points -->
+      <polygon points="0,-28 7,-10 26,-10 12,2 18,20 0,10 -18,20 -12,2 -26,-10 -7,-10" 
+               fill="none" stroke="url(#cg)" stroke-width="1.2" opacity="0.8"/>
+      <!-- Inner star -->
+      <polygon points="0,-16 4.5,-5.5 15,-5.5 7,1.5 10,13 0,7 -10,13 -7,1.5 -15,-5.5 -4.5,-5.5" 
+               fill="url(#cg)" opacity="0.3" stroke="url(#cg)" stroke-width="0.8"/>
+      <!-- Center jewel -->
+      <circle cx="0" cy="0" r="5" fill="url(#cg)" opacity="0.7"/>
+      <circle cx="0" cy="0" r="2.5" fill="#F5EDD6" opacity="0.8"/>
+    </g>
+    <!-- Arabesque tendrils -->
+    <path d="M70 42 Q90 28 106 42 Q120 56 106 70 Q90 84 70 70" stroke-width="1" opacity="0.5"/>
+    <path d="M42 70 Q28 90 42 106 Q56 120 70 106 Q84 90 70 70" stroke-width="1" opacity="0.5"/>
+    <!-- Diamond chain -->
+    <path d="M75 6 L85 16 L95 6 L105 16 L115 6 L125 16 L135 6" stroke-width="1" opacity="0.4"/>
+    <path d="M6 75 L16 85 L6 95 L16 105 L6 115 L16 125 L6 135" stroke-width="1" opacity="0.4"/>
+    <!-- Connecting lines -->
+    <path d="M70 42 Q78 34 86 42" stroke-width="0.9" opacity="0.5"/>
+    <path d="M42 70 Q34 78 42 86" stroke-width="0.9" opacity="0.5"/>
+    <!-- Small diamonds -->
+    <path d="M100 25 L106 31 L100 37 L94 31 Z" stroke-width="1" opacity="0.55"/>
+    <path d="M25 100 L31 106 L25 112 L19 106 Z" stroke-width="1" opacity="0.55"/>
+  </g>
+</svg>

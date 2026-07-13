@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060E2A"/>
+      <stop offset="45%" stop-color="#0E2458"/>
+      <stop offset="100%" stop-color="#1E4E8C" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A5A8C" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1A5A8C" stop-opacity="0.08"/>
+    </linearGradient>
+    <radialGradient id="moonG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF8E0"/>
+      <stop offset="100%" stop-color="#F0D888"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Night sky -->
+  <rect width="1400" height="400" fill="url(#skyG)"/>
+
+  <!-- Stars -->
+  <circle cx="80"  cy="45"  r="1.8" fill="#F5EDD6" opacity="0.7"/>
+  <circle cx="160" cy="28"  r="1.2" fill="#F5EDD6" opacity="0.5"/>
+  <circle cx="240" cy="55"  r="1.5" fill="#F5EDD6" opacity="0.65"/>
+  <circle cx="330" cy="30"  r="1"   fill="#F5EDD6" opacity="0.4"/>
+  <circle cx="420" cy="48"  r="1.8" fill="#F5EDD6" opacity="0.6"/>
+  <circle cx="510" cy="22"  r="1.3" fill="#F5EDD6" opacity="0.5"/>
+  <circle cx="600" cy="38"  r="1.6" fill="#F5EDD6" opacity="0.7"/>
+  <circle cx="700" cy="18"  r="1.2" fill="#F5EDD6" opacity="0.55"/>
+  <circle cx="790" cy="50"  r="1.5" fill="#F5EDD6" opacity="0.6"/>
+  <circle cx="880" cy="32"  r="1"   fill="#F5EDD6" opacity="0.45"/>
+  <circle cx="970" cy="58"  r="1.8" fill="#F5EDD6" opacity="0.7"/>
+  <circle cx="1060" cy="25" r="1.3" fill="#F5EDD6" opacity="0.5"/>
+  <circle cx="1150" cy="45" r="1.5" fill="#F5EDD6" opacity="0.65"/>
+  <circle cx="1240" cy="35" r="1.2" fill="#F5EDD6" opacity="0.4"/>
+  <circle cx="1340" cy="52" r="1.6" fill="#F5EDD6" opacity="0.6"/>
+  <!-- Extra stars -->
+  <circle cx="120" cy="80"  r="1"   fill="#F5EDD6" opacity="0.3"/>
+  <circle cx="380" cy="70"  r="1.1" fill="#F5EDD6" opacity="0.35"/>
+  <circle cx="650" cy="65"  r="1"   fill="#F5EDD6" opacity="0.3"/>
+  <circle cx="900" cy="75"  r="1.2" fill="#F5EDD6" opacity="0.35"/>
+  <circle cx="1180" cy="68" r="1"   fill="#F5EDD6" opacity="0.3"/>
+
+  <!-- Crescent moon (symbol of Tunisia) -->
+  <circle cx="1260" cy="78" r="50" fill="url(#moonG)" opacity="0.75"/>
+  <circle cx="1285" cy="62" r="44" fill="#060E2A" opacity="0.88"/>
+  <!-- Star near crescent (Tunisian flag motif) -->
+  <polygon points="1232,90 1235,80 1228,75 1238,75 1241,65 1244,75 1254,75 1247,80 1250,90 1241,85"
+           fill="#F5EDD6" opacity="0.6"/>
+
+  <!-- Background hills / rolling landscape -->
+  <path d="M0 370 Q180 310 360 340 Q540 370 720 330 Q900 290 1080 320 Q1260 350 1400 310 L1400 520 L0 520 Z"
+        fill="#0D2050" opacity="0.55"/>
+  <path d="M0 390 Q200 345 400 368 Q600 390 800 358 Q1000 326 1200 355 Q1320 372 1400 342 L1400 520 L0 520 Z"
+        fill="#122460" opacity="0.45"/>
+
+  <!-- === LEFT MINARET === -->
+  <g opacity="0.88">
+    <!-- Base platform -->
+    <rect x="40" y="295" width="80" height="225" fill="#EEE4CC" opacity="0.22"/>
+    <!-- Main shaft -->
+    <rect x="52" y="210" width="56" height="90" fill="#EEE4CC" opacity="0.28"/>
+    <!-- Balcony ring 1 -->
+    <rect x="44" y="200" width="72" height="14" rx="3" fill="#C9923A" opacity="0.4"/>
+    <!-- Upper shaft -->
+    <rect x="60" y="140" width="40" height="64" fill="#EEE4CC" opacity="0.28"/>
+    <!-- Balcony ring 2 -->
+    <rect x="52" y="128" width="56" height="14" rx="3" fill="#C9923A" opacity="0.4"/>
+    <!-- Decorative band -->
+    <rect x="60" y="142" width="40" height="6" fill="#C9923A" opacity="0.25"/>
+    <!-- Cupola (rounded top) -->
+    <path d="M60 128 Q80 90 100 128 Z" fill="#C9923A" opacity="0.55"/>
+    <!-- Crescent finial -->
+    <path d="M72 94 Q80 78 88 94" fill="none" stroke="#C9923A" stroke-width="2.5" opacity="0.8"/>
+    <circle cx="80" cy="80" r="4" fill="#C9923A" opacity="0.7"/>
+    <!-- Arched window on shaft -->
+    <path d="M64 242 Q80 222 96 242 L96 272 L64 272 Z" fill="#0E2458" opacity="0.5"/>
+    <path d="M64 168 Q80 152 96 168 L96 190 L64 190 Z" fill="#0E2458" opacity="0.4"/>
+  </g>
+
+  <!-- === MAIN MOSQUE / ZAYTUNA-INSPIRED DOME (center-left) === -->
+  <g opacity="0.85">
+    <!-- Main dome -->
+    <path d="M220 295 Q320 130 420 295 Z" fill="#E8DEC8" opacity="0.22"/>
+    <!-- Drum of dome -->
+    <rect x="235" y="280" width="185" height="28" fill="#E8DEC8" opacity="0.2"/>
+    <!-- Semi-dome left -->
+    <path d="M220 295 Q250 230 280 295 Z" fill="#E8DEC8" opacity="0.16"/>
+    <!-- Semi-dome right -->
+    <path d="M360 295 Q390 230 420 295 Z" fill="#E8DEC8" opacity="0.16"/>
+    <!-- Ribbed dome lines -->
+    <path d="M320 148 Q310 200 235 295" fill="none" stroke="#C9923A" stroke-width="0.8" opacity="0.3"/>
+    <path d="M320 148 Q325 200 320 295" fill="none" stroke="#C9923A" stroke-width="0.8" opacity="0.3"/>
+    <path d="M320 148 Q330 200 405 295" fill="none" stroke="#C9923A" stroke-width="0.8" opacity="0.3"/>
+    <!-- Lantern on top -->
+    <circle cx="320" cy="148" r="12" fill="#C9923A" opacity="0.5"/>
+    <!-- Finial -->
+    <line x1="320" y1="136" x2="320" y2="120" stroke="#C9923A" stroke-width="2" opacity="0.6"/>
+    <path d="M314 122 Q320 108 326 122" fill="none" stroke="#C9923A" stroke-width="2" opacity="0.7"/>
+    <!-- Mosque walls -->
+    <rect x="200" y="308" width="240" height="212" fill="#E8DEC8" opacity="0.16"/>
+    <!-- Great arch entrance -->
+    <path d="M270 450 Q320 380 370 450 L370 520 L270 520 Z" fill="#0E2458" opacity="0.55"/>
+    <!-- Arched windows -->
+    <path d="M215 345 Q235 315 255 345 L255 390 L215 390 Z" fill="#0E2458" opacity="0.38"/>
+    <path d="M385 345 Q405 315 425 345 L425 390 L385 390 Z" fill="#0E2458" opacity="0.38"/>
+    <!-- Crenellations on top of walls -->
+    <rect x="200" y="300" width="18" height="18" fill="#E8DEC8" opacity="0.3"/>
+    <rect x="226" y="300" width="18" height="18" fill="#E8DEC8" opacity="0.3"/>
+    <rect x="396" y="300" width="18" height="18" fill="#E8DEC8" opacity="0.3"/>
+    <rect x="422" y="300" width="18" height="18" fill="#E8DEC8" opacity="0.3"/>
+  </g>
+
+  <!-- === SIDI BOU SAID HOUSES (cobalt blue doors & white walls) === -->
+  <!-- Cluster 1 -->
+  <g opacity="0.82">
+    <rect x="460" y="305" width="115" height="215" fill="#EDE4D0" opacity="0.2"/>
+    <rect x="454" y="292" width="127" height="16" rx="2" fill="#C9923A" opacity="0.35"/>
+    <!-- Iconic cobalt blue arched door -->
+    <path d="M494 400 Q518 362 542 400 L542 520 L494 520 Z" fill="#1E4E8C" opacity="0.65"/>
+    <!-- Blue nail studs on door (decorative) -->
+    <circle cx="500" cy="415" r="3" fill="#2E6CB8" opacity="0.5"/>
+    <circle cx="536" cy="415" r="3" fill="#2E6CB8" opacity="0.5"/>
+    <circle cx="518" cy="430" r="3" fill="#2E6CB8" opacity="0.5"/>
+    <!-- Arched windows with blue frames -->
+    <rect x="466" y="330" width="32" height="46" rx="16" fill="none" stroke="#1E4E8C" stroke-width="4" opacity="0.55"/>
+    <rect x="554" y="330" width="32" height="46" rx="16" fill="none" stroke="#1E4E8C" stroke-width="4" opacity="0.55"/>
+    <path d="M466 345 Q482 325 498 345" fill="none" stroke="#1E4E8C" stroke-width="2" opacity="0.4"/>
+    <path d="M554 345 Q570 325 586 345" fill="none" stroke="#1E4E8C" stroke-width="2" opacity="0.4"/>
+  </g>
+
+  <!-- Cluster 2 (taller) -->
+  <g opacity="0.80">
+    <rect x="590" y="280" width="95" height="240" fill="#EDE4D0" opacity="0.18"/>
+    <rect x="585" y="266" width="105" height="16" rx="2" fill="#C9923A" opacity="0.3"/>
+    <path d="M614 390 Q638 356 662 390 L662 520 L614 520 Z" fill="#1E4E8C" opacity="0.6"/>
+    <rect x="596" y="300" width="28" height="42" rx="14" fill="none" stroke="#1E4E8C" stroke-width="3.5" opacity="0.5"/>
+    <rect x="666" y="300" width="28" height="42" rx="14" fill="none" stroke="#1E4E8C" stroke-width="3.5" opacity="0.5"/>
+    <!-- Hanging lantern detail -->
+    <line x1="638" y1="266" x2="638" y2="256" stroke="#C9923A" stroke-width="1.5" opacity="0.5"/>
+    <ellipse cx="638" cy="252" rx="5" ry="8" fill="none" stroke="#C9923A" stroke-width="1.2" opacity="0.5"/>
+  </g>
+
+  <!-- === BABS (Gates) / MEDINA GATEWAY (center) === -->
+  <g opacity="0.85">
+    <rect x="700" y="250" width="160" height="270" fill="#EDE4D0" opacity="0.18"/>
+    <!-- Horseshoe arch (Tunisian/Moorish style) -->
+    <path d="M700 400 Q780 248 860 400 Z" fill="#0E2458" opacity="0.55"/>
+    <!-- Inner arch outline -->
+    <path d="M715 400 Q780 264 845 400" fill="none" stroke="#C9923A" stroke-width="1.5" opacity="0.45"/>
+    <!-- Crenellations (battlements) -->
+    <rect x="700" y="244" width="22" height="22" fill="#EDE4D0" opacity="0.3"/>
+    <rect x="732" y="244" width="22" height="22" fill="#EDE4D0" opacity="0.3"/>
+    <rect x="764" y="244" width="22" height="22" fill="#EDE4D0" opacity="0.3"/>
+    <rect x="796" y="244" width="22" height="22" fill="#EDE4D0" opacity="0.3"/>
+    <rect x="828" y="244" width="22" height="22" fill="#EDE4D0" opacity="0.3"/>
+    <!-- Decorative band below battlements -->
+    <rect x="700" y="264" width="160" height="8" fill="#C9923A" opacity="0.3"/>
+    <!-- Side windows -->
+    <path d="M715 300 Q730 278 745 300 L745 340 L715 340 Z" fill="#0E2458" opacity="0.45"/>
+    <path d="M815 300 Q830 278 845 300 L845 340 L815 340 Z" fill="#0E2458" opacity="0.45"/>
+  </g>
+
+  <!-- Cluster 3 -->
+  <g opacity="0.78">
+    <rect x="878" y="310" width="90" height="210" fill="#EDE4D0" opacity="0.18"/>
+    <rect x="873" y="296" width="100" height="16" rx="2" fill="#C9923A" opacity="0.28"/>
+    <path d="M900 405 Q922 372 944 405 L944 520 L900 520 Z" fill="#1E4E8C" opacity="0.58"/>
+    <rect x="884" y="328" width="26" height="40" rx="13" fill="none" stroke="#1E4E8C" stroke-width="3" opacity="0.5"/>
+    <rect x="954" y="328" width="26" height="40" rx="13" fill="none" stroke="#1E4E8C" stroke-width="3" opacity="0.5"/>
+  </g>
+
+  <!-- Cluster 4 (wider house) -->
+  <g opacity="0.82">
+    <rect x="984" y="275" width="130" height="245" fill="#EDE4D0" opacity="0.2"/>
+    <rect x="978" y="260" width="142" height="18" rx="2" fill="#C9923A" opacity="0.32"/>
+    <path d="M1014 378 Q1049 340 1084 378 L1084 520 L1014 520 Z" fill="#1E4E8C" opacity="0.62"/>
+    <circle cx="1014" cy="395" r="4" fill="#2E6CB8" opacity="0.4"/>
+    <circle cx="1084" cy="395" r="4" fill="#2E6CB8" opacity="0.4"/>
+    <rect x="990" y="295" width="30" height="48" rx="15" fill="none" stroke="#1E4E8C" stroke-width="4" opacity="0.5"/>
+    <rect x="1100" y="295" width="30" height="48" rx="15" fill="none" stroke="#1E4E8C" stroke-width="4" opacity="0.5"/>
+    <!-- Roof terrace detail -->
+    <path d="M978 260 L986 250 L1000 260 L1014 250 L1028 260 L1042 250 L1056 260 L1070 250 L1084 260 L1098 250 L1112 260 L1120 260" 
+          fill="none" stroke="#C9923A" stroke-width="1" opacity="0.35"/>
+  </g>
+
+  <!-- === RIGHT MINARET === -->
+  <g opacity="0.84">
+    <rect x="1150" y="260" width="72" height="260" fill="#EEE4CC" opacity="0.22"/>
+    <rect x="1142" y="246" width="88" height="16" rx="3" fill="#C9923A" opacity="0.38"/>
+    <rect x="1158" y="188" width="56" height="62" fill="#EEE4CC" opacity="0.26"/>
+    <rect x="1150" y="176" width="72" height="14" rx="3" fill="#C9923A" opacity="0.38"/>
+    <rect x="1164" y="124" width="44" height="56" fill="#EEE4CC" opacity="0.26"/>
+    <rect x="1156" y="112" width="60" height="14" rx="3" fill="#C9923A" opacity="0.38"/>
+    <path d="M1164 112 Q1186 72 1208 112 Z" fill="#C9923A" opacity="0.52"/>
+    <path d="M1176 76 Q1186 58 1196 76" fill="none" stroke="#C9923A" stroke-width="2.5" opacity="0.75"/>
+    <circle cx="1186" cy="61" r="4" fill="#C9923A" opacity="0.7"/>
+    <path d="M1162 300 Q1186 278 1210 300 L1210 335 L1162 335 Z" fill="#0E2458" opacity="0.45"/>
+    <path d="M1162 208 Q1186 192 1210 208 L1210 238 L1162 238 Z" fill="#0E2458" opacity="0.38"/>
+  </g>
+
+  <!-- Right small dome structure -->
+  <g opacity="0.75">
+    <rect x="1250" y="320" width="140" height="200" fill="#EDE4D0" opacity="0.16"/>
+    <path d="M1250 320 Q1320 210 1390 320 Z" fill="#E8DEC8" opacity="0.17"/>
+    <rect x="1262" y="308" width="116" height="16" fill="#E8DEC8" opacity="0.2"/>
+    <path d="M1275 410 Q1320 370 1365 410 L1365 520 L1275 520 Z" fill="#1E4E8C" opacity="0.55"/>
+    <rect x="1256" y="332" width="28" height="44" rx="14" fill="none" stroke="#1E4E8C" stroke-width="3.5" opacity="0.45"/>
+    <rect x="1376" y="332" width="28" height="44" rx="14" fill="none" stroke="#1E4E8C" stroke-width="3.5" opacity="0.45"/>
+  </g>
+
+  <!-- Horizon / coastal ground line -->
+  <path d="M0 435 Q350 425 700 432 Q1050 439 1400 428 L1400 520 L0 520 Z" fill="#C9923A" opacity="0.09"/>
+  
+  <!-- Mediterranean Sea (reflective) -->
+  <rect x="0" y="448" width="1400" height="72" fill="url(#seaG)"/>
+  <!-- Sea ripple lines -->
+  <path d="M50 460 Q250 455 450 460" fill="none" stroke="#4A9AC0" stroke-width="1.2" opacity="0.18"/>
+  <path d="M550 465 Q750 460 950 465" fill="none" stroke="#4A9AC0" stroke-width="1.2" opacity="0.18"/>
+  <path d="M1000 458 Q1200 453 1380 458" fill="none" stroke="#4A9AC0" stroke-width="1.2" opacity="0.18"/>
+  <path d="M100 476 Q350 471 600 476" fill="none" stroke="#4A9AC0" stroke-width="0.8" opacity="0.12"/>
+  <path d="M700 480 Q950 475 1200 480" fill="none" stroke="#4A9AC0" stroke-width="0.8" opacity="0.12"/>
+
+  <!-- Moon reflection in sea -->
+  <ellipse cx="1260" cy="475" rx="35" ry="6" fill="#F5D590" opacity="0.12"/>
+</svg>

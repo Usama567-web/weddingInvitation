@@ -1,860 +1,764 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  JACK & JACKLINE — WEDDING INVITATION (single-file prototype)
+  TUNISIAN WEDDING INVITATION — Self-Contained Prototype
+  Design: Elegant Tunisian / North African Traditional
   Developed by: Usama Ghaffar — Frontend Developer
-  ============================================================================
   
+  PLACEHOLDER FIELDS (replace when integrating):
+    {{COUPLE_NAMES}}        — e.g. "Youssef & Fatima"
+    {{COUPLE_NAMES_AR}}     — Arabic version
+    {{GROOM_NAME}}          — groom's first name
+    {{BRIDE_NAME}}          — bride's first name
+    {{GROOM_NAME_AR}}       — Arabic groom name
+    {{BRIDE_NAME_AR}}       — Arabic bride name
+    {{WEDDING_DAY}}         — e.g. "Saturday"
+    {{WEDDING_DATE}}        — e.g. "October 24, 2026"
+    {{LOCATION}}            — e.g. "Tunis, Tunisia"
+    {{WEDDING_DATE_TIME}}   — ISO 8601 in script.js
+    {{VENUE_NAME}}          — venue name
+    {{VENUE_ADDRESS}}       — full address
+    {{HASHTAG}}             — wedding hashtag
+    {{RSVP_DEADLINE}}       — RSVP deadline date
+    {{T1_TIME}} etc.        — schedule times
+    cover-photo slot        — replace .tile-art-bg with <img class="tile-art">
+    gallery photos          — replace SVG art tiles with real photos
+  ============================================================================
 -->
 <html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Jack &amp; Jackline — We're Getting Married</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{COUPLE_NAMES}} — Wedding Invitation | زواج</title>
+  <meta name="description" content="You are cordially invited to the wedding of {{COUPLE_NAMES}} — a celebration rooted in Tunisian heritage and eternal love.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Alex+Brush&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+  <!-- Fonts: Amiri (Arabic/Latin Calligraphic) + Cinzel (Classical Latin) + Scheherazade New + Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600&family=Scheherazade+New:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
-<style>
-  /* ============================= TOKENS ============================= */
-  :root{
-    --ivory:#FBF6EE;
-    --ivory-deep:#F2E9D9;
-    --ink:#2B2A28;
-    --ink-soft:#5B564C;
-    --sage:#7C8B6F;
-    --sage-deep:#586448;
-    --gold:#B8935A;
-    --gold-bright:#D9B577;
-    --rose:#D8A9A1;
-    --line: rgba(43,42,40,.14);
-    --shadow: 0 20px 60px -20px rgba(43,42,40,.35);
-    --radius: 2px;
-
-    --f-display:'Playfair Display', serif;
-    --f-script:'Alex Brush', cursive;
-    --f-body:'Cormorant Garamond', serif;
-    --f-arabic:'Amiri', serif;
-
-    --container: 1100px;
-    --edge: 6vw;
-  }
-
-  *,*::before,*::after{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  html,body{ margin:0; padding:0; }
-
-  body{
-    background:var(--ivory);
-    color:var(--ink);
-    font-family:var(--f-body);
-    font-size:18px;
-    line-height:1.6;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  html[dir="rtl"] body{ font-family:var(--f-arabic); }
-  html[dir="rtl"] .script,
-  html[dir="rtl"] .names{ font-family:var(--f-arabic); }
-
-  img,svg{ display:block; max-width:100%; }
-  a{ color:inherit; text-decoration:none; }
-  button{ font-family:inherit; cursor:pointer; }
-  ::selection{ background:var(--gold); color:var(--ivory); }
-
-  .wrap{ max-width:var(--container); margin:0 auto; padding-inline:var(--edge); }
-  .center{ text-align:center; }
-
-  h1,h2,h3{ font-family:var(--f-display); font-weight:600; margin:0; letter-spacing:.02em; }
-  .eyebrow{
-    font-family:var(--f-body); text-transform:uppercase; letter-spacing:.35em;
-    font-size:.72rem; color:var(--gold); font-weight:600;
-  }
-
-  /* ===================== TOP PROGRESS + NAV ===================== */
-  #progress{
-    position:fixed; inset-inline:0; top:0; height:3px; background:var(--gold);
-    width:0%; z-index:999; transition:width .1s linear;
-  }
-
-  header.nav{
-    position:fixed; top:0; inset-inline:0; z-index:900;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px var(--edge);
-    background:rgba(251,246,238,.0);
-    transition:background .4s ease, box-shadow .4s ease, padding .4s ease;
-    opacity:0; transform:translateY(-12px); pointer-events:none;
-  }
-  header.nav.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
-  header.nav.solid{
-    background:rgba(251,246,238,.92); backdrop-filter:blur(6px);
-    box-shadow:0 6px 20px -12px rgba(0,0,0,.18);
-  }
-  .brand{ font-family:var(--f-script); font-size:1.6rem; color:var(--sage-deep); }
-  nav.links{ display:none; gap:2.2rem; }
-  nav.links a{
-    position:relative; font-size:.82rem; letter-spacing:.14em; text-transform:uppercase;
-    color:var(--ink-soft); padding-bottom:6px;
-  }
-  nav.links a::after{
-    content:""; position:absolute; left:50%; bottom:0; width:0; height:1px;
-    background:var(--gold); transition:width .35s ease, left .35s ease;
-  }
-  nav.links a:hover::after{ left:0; width:100%; }
-
-  .lang-toggle{
-    display:flex; border:1px solid var(--gold); border-radius:999px; overflow:hidden;
-    font-size:.72rem; letter-spacing:.1em;
-  }
-  .lang-toggle button{
-    border:0; background:transparent; color:var(--ink); padding:7px 14px;
-    transition:background .25s ease,color .25s ease;
-  }
-  .lang-toggle button.active{ background:var(--gold); color:#fff; }
-
-  @media(min-width:860px){ nav.links{ display:flex; } }
-
-  /* ============================ ENVELOPE ============================ */
-  #envelope-screen{
-    position:fixed; inset:0; z-index:800; background:
-      radial-gradient(120% 90% at 50% 0%, var(--ivory-deep) 0%, var(--ivory) 60%);
-    display:flex; align-items:center; justify-content:center;
-    transition:opacity .9s ease, visibility .9s ease;
-  }
-  #envelope-screen.hide{ opacity:0; visibility:hidden; pointer-events:none; }
-
-  .envelope-wrap{
-    position:relative; width:min(78vw,320px); aspect-ratio:1.5/1;
-    animation:dropIn 1.1s cubic-bezier(.2,.9,.25,1.15) both;
-    perspective:1200px;
-  }
-  @keyframes dropIn{
-    0%{ transform:translateY(-160px) rotate(-6deg); opacity:0; }
-    70%{ opacity:1; }
-    100%{ transform:translateY(0) rotate(0deg); opacity:1; }
-  }
-
-  .env-body{ position:relative; width:100%; height:100%; filter:drop-shadow(0 22px 30px rgba(43,42,40,.28)); }
-  .env-flap{
-    position:absolute; inset-inline:0; top:0; height:52%;
-    transform-origin:top center; transition:transform 1s cubic-bezier(.4,.1,.2,1);
-    z-index:3;
-  }
-  .env-open .env-flap{ transform:rotateX(178deg); }
-
-  .env-seal{
-    position:absolute; left:50%; top:50%; translate:-50% -50%;
-    width:64px; height:64px; z-index:5; cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    animation:sealPulse 2.2s ease-in-out infinite;
-    transition:transform .6s ease, opacity .5s ease;
-  }
-  .env-open .env-seal{ transform:rotate(35deg) scale(.6); opacity:0; }
-  @keyframes sealPulse{ 0%,100%{ transform:translate(-50%,-50%) scale(1); } 50%{ transform:translate(-50%,-50%) scale(1.06); } }
-
-  .env-hint{
-    position:absolute; bottom:-42px; left:50%; translate:-50% 0; white-space:nowrap;
-    font-size:.75rem; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-soft);
-    animation:hintFade 2.4s ease-in-out infinite;
-  }
-  @keyframes hintFade{ 0%,100%{ opacity:.45; } 50%{ opacity:1; } }
-  .env-open .env-hint{ display:none; }
-
-  .card-rise{
-    position:absolute; left:6%; right:6%; bottom:6%; top:22%;
-    background:var(--ivory); border:1px solid var(--line); box-shadow:var(--shadow);
-    transform:translateY(6%) scale(.94); opacity:0; z-index:2;
-    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:6px;
-    transition:transform 1.1s cubic-bezier(.16,.9,.2,1) .35s, opacity .8s ease .35s;
-    padding:14px; text-align:center;
-  }
-  .env-open .card-rise{ transform:translateY(-10%) scale(1.05); opacity:1; }
-  .card-rise .mini-names{ font-family:var(--f-script); font-size:1.4rem; color:var(--sage-deep); }
-  .card-rise .mini-line{ width:30px; height:1px; background:var(--gold); }
-
-  #enter-full{
-    position:absolute; bottom:-92px; left:50%; translate:-50% 0;
-    border:1px solid var(--ink); background:transparent; padding:12px 30px;
-    font-size:.75rem; letter-spacing:.24em; text-transform:uppercase;
-    opacity:0; pointer-events:none; transition:opacity .6s ease .4s, transform .3s ease;
-  }
-  .env-open #enter-full{ opacity:1; pointer-events:auto; }
-  #enter-full:hover{ background:var(--ink); color:var(--ivory); border-color:var(--ink); }
-  #enter-full:active{ background:var(--gold); border-color:var(--gold); color:#fff; }
-
-  /* ============================== HERO ============================== */
-  #hero{
-    min-height:100svh; position:relative; display:flex; align-items:center; justify-content:center;
-    padding:120px var(--edge) 80px; text-align:center; overflow:hidden;
-  }
-  #hero .bg-wash{
-    position:absolute; inset:0; z-index:0;
-    background:
-      radial-gradient(60% 45% at 50% 18%, rgba(184,147,90,.14), transparent 60%),
-      radial-gradient(70% 60% at 50% 100%, rgba(124,139,111,.16), transparent 60%);
-  }
-  #hero .corner{ position:absolute; width:120px; opacity:.75; z-index:0; }
-  #hero .corner.tl{ top:18px; left:14px; transform:scaleX(1); }
-  #hero .corner.br{ bottom:18px; right:14px; transform:rotate(180deg); }
-  html[dir="rtl"] #hero .corner.tl{ right:14px; left:auto; transform:scaleX(-1); }
-  html[dir="rtl"] #hero .corner.br{ left:14px; right:auto; transform:rotate(180deg) scaleX(-1); }
-
-  #hero .inner{ position:relative; z-index:1; max-width:640px; }
-  .eyebrow-fade{ opacity:0; transform:translateY(10px); animation:fadeUp .8s ease .2s forwards; }
-  .flourish-line{ width:120px; height:20px; margin:18px auto; opacity:0; animation:fadeUp .9s ease .5s forwards; }
-  .flourish-line path{ stroke-dasharray:220; stroke-dashoffset:220; animation:draw 1.4s ease .6s forwards; }
-  @keyframes draw{ to{ stroke-dashoffset:0; } }
-
-  .names{
-    font-family:var(--f-script); color:var(--sage-deep);
-    font-size:clamp(2.6rem,10vw,5.2rem); line-height:1.15; margin:6px 0;
-  }
-  .names .n1{ display:inline-block; opacity:0; transform:translateY(18px); animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) .8s forwards; }
-  .names .amp{ display:inline-block; font-family:var(--f-display); font-size:.5em; color:var(--gold); margin:0 .18em; opacity:0; animation:fadeUp .8s ease 1.15s forwards; }
-  .names .n2{ display:inline-block; opacity:0; transform:translateY(18px); animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) 1.35s forwards; }
-  @keyframes fadeUp{ to{ opacity:1; transform:translateY(0); } }
-
-  .the-date{
-    margin-top:14px; font-size:1.05rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-soft);
-    opacity:0; animation:fadeUp .9s ease 1.7s forwards;
-  }
-  .the-date b{ color:var(--ink); font-weight:600; }
-
-  .scroll-cue{
-    margin-top:60px; display:inline-flex; flex-direction:column; align-items:center; gap:8px;
-    font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-soft);
-    opacity:0; animation:fadeUp .9s ease 2.1s forwards;
-  }
-  .scroll-cue .stick{ width:1px; height:34px; background:var(--ink-soft); position:relative; overflow:hidden; }
-  .scroll-cue .stick::after{
-    content:""; position:absolute; left:0; top:-100%; width:100%; height:100%; background:var(--gold);
-    animation:stickDrop 1.8s ease-in-out infinite;
-  }
-  @keyframes stickDrop{ 0%{ top:-100%; } 60%{ top:100%; } 100%{ top:100%; } }
-
-  /* =========================== REVEAL UTIL =========================== */
-  .reveal{ opacity:0; transform:translateY(36px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
-  .reveal.is-visible{ opacity:1; transform:translateY(0); }
-  .stagger > *{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
-  .stagger.is-visible > *{ opacity:1; transform:translateY(0); }
-  .stagger.is-visible > *:nth-child(1){ transition-delay:.05s; }
-  .stagger.is-visible > *:nth-child(2){ transition-delay:.18s; }
-  .stagger.is-visible > *:nth-child(3){ transition-delay:.31s; }
-  .stagger.is-visible > *:nth-child(4){ transition-delay:.44s; }
-  .stagger.is-visible > *:nth-child(5){ transition-delay:.57s; }
-  .stagger.is-visible > *:nth-child(6){ transition-delay:.70s; }
-
-  section{ padding:96px var(--edge); position:relative; }
-  .section-head{ max-width:560px; margin:0 auto 48px; text-align:center; }
-  .section-head h2{ font-size:clamp(1.9rem,4.5vw,2.7rem); margin-top:10px; }
-  .divider{ width:46px; height:1px; background:var(--gold); margin:16px auto; }
-
-  /* ============================== STORY ============================== */
-  #story{ background:var(--ivory-deep); }
-  #story .story-grid{ display:grid; gap:34px; max-width:760px; margin:0 auto; text-align:center; }
-  #story p{ font-size:1.18rem; color:var(--ink-soft); }
-  #story .signature{ font-family:var(--f-script); font-size:2rem; color:var(--sage-deep); margin-top:6px; }
-
-  /* ============================== TIMELINE ============================== */
-  #details .timeline{ max-width:640px; margin:0 auto; position:relative; }
-  #details .timeline::before{
-    content:""; position:absolute; inset-inline-start:24px; top:6px; bottom:6px; width:1px; background:var(--line);
-  }
-  html[dir="rtl"] #details .timeline::before{ inset-inline-start:auto; inset-inline-end:24px; }
-
-  .t-item{
-    position:relative; padding-inline-start:64px; padding-bottom:44px;
-  }
-  html[dir="rtl"] .t-item{ padding-inline-start:0; padding-inline-end:64px; }
-  .t-item:last-child{ padding-bottom:0; }
-  .t-item .dot{
-    position:absolute; inset-inline-start:16px; top:4px; width:18px; height:18px; border-radius:50%;
-    background:var(--ivory); border:2px solid var(--gold); transition:transform .3s ease;
-  }
-  html[dir="rtl"] .t-item .dot{ inset-inline-start:auto; inset-inline-end:16px; }
-  .t-item:hover .dot{ transform:scale(1.25); background:var(--gold); }
-  .t-item .time{ font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:600; }
-  .t-item h3{ margin-top:4px; font-size:1.4rem; }
-  .t-item p{ margin:6px 0 0; color:var(--ink-soft); }
-
-  #details .venue-card{
-    max-width:520px; margin:56px auto 0; text-align:center; padding:32px 26px;
-    border:1px solid var(--line); background:var(--ivory-deep);
-  }
-  #details .venue-card h3{ font-size:1.3rem; }
-  #details .venue-card p{ color:var(--ink-soft); margin:8px 0 20px; }
-  .btn{
-    display:inline-block; border:1px solid var(--ink); padding:13px 30px;
-    font-size:.75rem; letter-spacing:.22em; text-transform:uppercase; position:relative; overflow:hidden;
-    transition:color .35s ease, box-shadow .35s ease, transform .2s ease;
-    background:transparent;
-  }
-  .btn::before{
-    content:""; position:absolute; inset:0; background:var(--ink); transform:translateY(101%);
-    transition:transform .38s cubic-bezier(.2,.8,.2,1); z-index:0;
-  }
-  .btn span{ position:relative; z-index:1; }
-  .btn:hover{ color:var(--ivory); box-shadow:var(--shadow); }
-  .btn:hover::before{ transform:translateY(0); }
-  .btn:active{ transform:scale(.97); }
-  .btn.gold{ border-color:var(--gold); }
-  .btn.gold::before{ background:var(--gold); }
-
-  /* ============================== GALLERY ============================== */
-  #gallery{ background:var(--ivory-deep); }
-  .gallery-grid{
-    display:grid; grid-template-columns:repeat(2,1fr); gap:14px; max-width:900px; margin:0 auto;
-  }
-  @media(min-width:700px){ .gallery-grid{ grid-template-columns:repeat(4,1fr); } }
-  .tile{
-    position:relative; aspect-ratio:3/4; overflow:hidden; cursor:pointer;
-    box-shadow:0 10px 24px -14px rgba(43,42,40,.3);
-    background:var(--ivory-deep);
-  }
-  .tile .art{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-    filter:sepia(.32) saturate(1.15) brightness(1.03) contrast(.96);
-    transition:transform .7s cubic-bezier(.2,.8,.2,1), filter .4s ease;
-  }
-  .tile::before{
-    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-    background:linear-gradient(160deg, rgba(184,147,90,.22), rgba(88,100,72,.16));
-    mix-blend-mode:multiply;
-  }
-  .tile:hover .art{ transform:scale(1.12); filter:sepia(.18) saturate(1.25) brightness(1.05) contrast(1); }
-  .tile .cap{
-    position:absolute; inset-inline:0; bottom:0; padding:14px 10px; text-align:center; z-index:2;
-    background:linear-gradient(to top, rgba(43,42,40,.6), transparent);
-    color:#fff; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
-    transform:translateY(60%); opacity:0; transition:transform .4s ease, opacity .4s ease;
-  }
-  .tile:hover .cap{ transform:translateY(0); opacity:1; }
-  .tile .plus{
-    position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center;
-    color:#fff; font-family:var(--f-display); font-size:1.6rem; opacity:0; transition:opacity .4s ease;
-    text-shadow:0 2px 10px rgba(0,0,0,.35);
-  }
-  .tile:hover .plus{ opacity:.9; }
-
-  /* ============================== RSVP ============================== */
-  #rsvp .rsvp-box{
-    max-width:560px; margin:0 auto; padding:44px clamp(20px,5vw,48px);
-    border:1px solid var(--line); background:var(--ivory);
-    position:relative;
-  }
-  .field{ margin-bottom:20px; text-align:start; }
-  .field label{ display:block; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
-  .field input, .field select, .field textarea{
-    width:100%; border:0; border-bottom:1px solid var(--line); background:transparent;
-    padding:10px 2px; font-family:var(--f-body); font-size:1.05rem; color:var(--ink);
-    transition:border-color .3s ease;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus{
-    outline:none; border-color:var(--gold);
-  }
-  .field textarea{ resize:vertical; min-height:70px; }
-  .attend-row{ display:flex; gap:12px; }
-  .attend-row button{
-    flex:1; border:1px solid var(--line); background:transparent; padding:12px;
-    font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; transition:all .3s ease;
-  }
-  .attend-row button.selected{ background:var(--sage-deep); border-color:var(--sage-deep); color:#fff; }
-  #rsvp-submit{ width:100%; margin-top:8px; }
-  .thankyou{
-    text-align:center; padding:20px 0 4px; opacity:0; max-height:0; overflow:hidden;
-    transition:opacity .6s ease, max-height .6s ease;
-  }
-  .thankyou.show{ opacity:1; max-height:200px; }
-  .thankyou .script{ font-family:var(--f-script); font-size:1.8rem; color:var(--sage-deep); }
-
-  /* ============================== FOOTER / COUNTDOWN ============================== */
-  #footer{
-    background:var(--sage-deep); color:var(--ivory); text-align:center; padding:80px var(--edge) 34px;
-  }
-  #footer .script{ font-family:var(--f-script); font-size:2.4rem; color:var(--gold-bright); }
-  #footer .hashtag{ letter-spacing:.2em; font-size:.8rem; text-transform:uppercase; opacity:.85; margin-top:6px; }
-
-  .countdown{ display:flex; justify-content:center; gap:clamp(10px,4vw,34px); margin:38px 0 10px; flex-wrap:wrap; }
-  .countdown .box{ min-width:70px; }
-  .countdown .num{ font-family:var(--f-display); font-size:clamp(1.6rem,5vw,2.4rem); }
-  .countdown .lab{ font-size:.65rem; letter-spacing:.22em; text-transform:uppercase; opacity:.7; margin-top:4px; }
-
-  .foot-links{ display:flex; justify-content:center; gap:26px; margin-top:36px; flex-wrap:wrap; }
-  .foot-links a{ font-size:.75rem; letter-spacing:.18em; text-transform:uppercase; opacity:.85; position:relative; }
-  .foot-links a::after{ content:""; position:absolute; left:0; bottom:-4px; width:0; height:1px; background:var(--gold-bright); transition:width .3s ease; }
-  .foot-links a:hover::after{ width:100%; }
-
-  .credit{ margin-top:56px; font-size:.72rem; letter-spacing:.08em; opacity:.65; }
-  .credit b{ opacity:1; font-weight:600; }
-
-  /* ============================== PETALS ============================== */
-  #petals{ position:fixed; inset:0; pointer-events:none; z-index:60; overflow:hidden; }
-  .petal{
-    position:absolute; top:-5%; width:10px; height:10px; opacity:.75;
-    background:var(--rose); border-radius:100% 0 100% 0;
-    animation-name:fall, sway; animation-timing-function:linear, ease-in-out;
-    animation-iteration-count:1, infinite;
-  }
-  @keyframes fall{ to{ top:110%; } }
-  @keyframes sway{ 0%,100%{ margin-inline-start:0; } 50%{ margin-inline-start:40px; } }
-
-  /* ============================== TOP RETURN BUTTON ============================== */
-  #to-top{
-    position:fixed; inset-inline-end:18px; bottom:18px; z-index:500;
-    width:44px; height:44px; border-radius:50%; border:1px solid var(--gold);
-    background:var(--ivory); display:flex; align-items:center; justify-content:center;
-    opacity:0; pointer-events:none; transition:opacity .4s ease, transform .3s ease;
-  }
-  #to-top.show{ opacity:1; pointer-events:auto; }
-  #to-top:hover{ transform:translateY(-3px); }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ animation-duration:.001s !important; transition-duration:.001s !important; }
-  }
-
-  /* ============================== SMALL SCREEN POLISH ============================== */
-  @media(max-width:480px){
-    section{ padding:72px 6vw; }
-    #hero{ padding-top:110px; }
-    .corner{ width:80px !important; }
-    .countdown{ gap:14px; }
-  }
-</style>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body data-groom="Jack" data-bride="Jackline">
+<body>
 
-<div id="progress"></div>
+<!-- =============================== SCROLL PROGRESS =============================== -->
+<div id="progress" role="progressbar" aria-hidden="true"></div>
 
-<!-- ============================== NAV ============================== -->
-<header class="nav" id="site-nav">
-  <div class="brand" data-i18n="brand">Jack &amp; Jackline</div>
+<!-- =============================== NAV =============================== -->
+<header class="nav" id="site-nav" role="navigation">
+  <div class="brand" data-i18n="brand">{{COUPLE_NAMES}}</div>
   <nav class="links">
-    <a href="#story" data-i18n="nav_story">Our Story</a>
+    <a href="#story"   data-i18n="nav_story">Our Story</a>
     <a href="#details" data-i18n="nav_details">Details</a>
     <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
-    <a href="#rsvp" data-i18n="nav_rsvp">RSVP</a>
+    <a href="#rsvp"    data-i18n="nav_rsvp">RSVP</a>
   </nav>
-  <div class="lang-toggle">
-    <button id="lang-en" class="active" type="button">EN</button>
-    <button id="lang-ar" type="button">AR</button>
+  <div class="lang-toggle" role="group" aria-label="Language selector">
+    <button id="lang-en" class="active" type="button" aria-pressed="true">EN</button>
+    <button id="lang-ar" type="button" aria-pressed="false">عر</button>
   </div>
 </header>
 
-<!-- ============================== ENVELOPE INTRO ============================== -->
-<div id="envelope-screen">
-  <div class="envelope-wrap" id="envelope-wrap">
-    <div class="env-body" id="env-body">
-      <!-- Envelope back -->
-      <svg width="100%" height="100%" viewBox="0 0 320 213" style="position:absolute;inset:0;">
-        <rect x="1" y="1" width="318" height="211" fill="#F2E9D9" stroke="#B8935A" stroke-width="1.5"/>
-        <path d="M4 6 L160 130 L316 6" fill="none" stroke="#B8935A" stroke-width="1.2"/>
-      </svg>
+<!-- =============================== JASMINE LAYER =============================== -->
+<!-- JS populates this with individual jasmine flower elements -->
+<div id="jasmine-layer" aria-hidden="true"></div>
 
-      <!-- Rising card -->
-      <div class="card-rise">
-        <svg width="34" viewBox="0 0 24 24" fill="none" stroke="#B8935A" stroke-width="1"><path d="M12 21s-8-5.2-8-11.3C4 5.9 7 3 10 4.4 11 5 12 6.4 12 6.4S13 5 14 4.4C17 3 20 5.9 20 9.7 20 15.8 12 21 12 21Z"/></svg>
-        <div class="mini-names">Jack &amp; Jackline</div>
-        <div class="mini-line"></div>
-        <div style="font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#5B564C;">October 24, 2026</div>
-      </div>
+<!-- =============================== ENVELOPE INTRO =============================== -->
+<div id="envelope-screen" role="dialog" aria-label="Wedding invitation envelope">
 
-      <!-- Flap on top -->
-      <svg class="env-flap" id="env-flap" width="100%" height="100%" viewBox="0 0 320 111" preserveAspectRatio="none">
-        <path d="M2 2 L160 108 L318 2 Z" fill="#E9DCC1" stroke="#B8935A" stroke-width="1.2"/>
-      </svg>
+  <div class="env-tagline" data-i18n="hero_eyebrow">Together with their families</div>
 
-      <!-- Wax seal -->
-      <svg class="env-seal" id="env-seal" viewBox="0 0 64 64">
-        <circle cx="32" cy="32" r="30" fill="#8E4B3E"/>
-        <circle cx="32" cy="32" r="30" fill="none" stroke="#6f382e" stroke-width="1.5"/>
-        <text x="32" y="39" text-anchor="middle" font-family="Playfair Display, serif" font-size="20" fill="#F2E9D9">J&amp;J</text>
-      </svg>
-    </div>
-    <div class="env-hint" id="env-hint">Tap the seal to open</div>
-    <button id="enter-full" type="button"><span>View Invitation</span></button>
-  </div>
-</div>
+  <!-- The envelope widget -->
+  <div class="envelope-wrap" id="envelope-wrap" role="button" aria-label="Click to open the invitation" tabindex="0">
 
-<!-- ============================== HERO ============================== -->
-<main>
-<section id="hero">
-  <div class="bg-wash"></div>
-  <svg class="corner tl" viewBox="0 0 100 100" fill="none" stroke="#7C8B6F" stroke-width="1.1">
-    <path d="M4 4c30 2 50 22 52 52M4 4c10 22 10 40 4 60M4 4c22 10 40 10 60 4"/>
-  </svg>
-  <svg class="corner br" viewBox="0 0 100 100" fill="none" stroke="#7C8B6F" stroke-width="1.1">
-    <path d="M4 4c30 2 50 22 52 52M4 4c10 22 10 40 4 60M4 4c22 10 40 10 60 4"/>
-  </svg>
+    <!-- Envelope SVG (Tunisian geometric styled) -->
+    <svg class="env-svg-body" viewBox="0 0 400 267" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="envBG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#EDD9B4"/>
+          <stop offset="100%" stop-color="#DFC9A0"/>
+        </linearGradient>
+        <linearGradient id="flapBG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#D9C490"/>
+          <stop offset="100%" stop-color="#C9AA70"/>
+        </linearGradient>
+        <pattern id="envTile" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+          <!-- Tiny eight-pointed star tile on envelope -->
+          <g transform="translate(15,15)" fill="none" stroke="rgba(201,146,58,.22)" stroke-width=".7">
+            <polygon points="0,-9 2.5,-3.5 8,-3.5 4,0.5 5.5,6 0,3 -5.5,6 -4,0.5 -8,-3.5 -2.5,-3.5"/>
+          </g>
+        </pattern>
+      </defs>
 
-  <div class="inner">
-    <div class="eyebrow eyebrow-fade" data-i18n="hero_eyebrow">Together with their families</div>
-    <svg class="flourish-line" viewBox="0 0 120 20" fill="none" stroke="#B8935A" stroke-width="1.3">
-      <path d="M2 10 C 30 2, 40 18, 60 10 S 90 2, 118 10"/>
+      <!-- Envelope base -->
+      <rect x="1" y="1" width="398" height="265" rx="3" fill="url(#envBG)" stroke="#B8935A" stroke-width="1.5"/>
+
+      <!-- Zellige tile pattern overlay -->
+      <rect x="1" y="1" width="398" height="265" rx="3" fill="url(#envTile)" opacity="1"/>
+
+      <!-- Gold border frame (inner) -->
+      <rect x="8" y="8" width="384" height="251" rx="2" fill="none" stroke="#C9923A" stroke-width="1" opacity=".7"/>
+      <rect x="14" y="14" width="372" height="239" rx="2" fill="none" stroke="#C9923A" stroke-width=".5" opacity=".4"/>
+
+      <!-- Corner ornaments -->
+      <g fill="#C9923A" opacity=".65">
+        <!-- TL -->
+        <path d="M14 14 L38 14 L38 18 L18 18 L18 38 L14 38 Z"/>
+        <path d="M14 14 L26 26" fill="none" stroke="#C9923A" stroke-width="1"/>
+        <!-- TR -->
+        <path d="M386 14 L362 14 L362 18 L382 18 L382 38 L386 38 Z"/>
+        <path d="M386 14 L374 26" fill="none" stroke="#C9923A" stroke-width="1"/>
+        <!-- BL -->
+        <path d="M14 253 L38 253 L38 249 L18 249 L18 229 L14 229 Z"/>
+        <path d="M14 253 L26 241" fill="none" stroke="#C9923A" stroke-width="1"/>
+        <!-- BR -->
+        <path d="M386 253 L362 253 L362 249 L382 249 L382 229 L386 229 Z"/>
+        <path d="M386 253 L374 241" fill="none" stroke="#C9923A" stroke-width="1"/>
+      </g>
+
+      <!-- Bottom V-fold lines -->
+      <path d="M2 265 L200 145 L398 265" fill="none" stroke="#B8935A" stroke-width="1.2" opacity=".6"/>
+
+      <!-- Flap (folds down) -->
+      <g class="env-flap-el" id="env-flap">
+        <path d="M2 2 L200 122 L398 2 Z" fill="url(#flapBG)" stroke="#B8935A" stroke-width="1.2"/>
+        <!-- Flap inner line -->
+        <path d="M18 10 L200 110 L382 10" fill="none" stroke="#C9923A" stroke-width=".6" opacity=".4"/>
+        <!-- Flap center arabesque -->
+        <path d="M160 55 Q200 30 240 55 Q260 70 240 85 Q200 105 160 85 Q140 70 160 55 Z"
+              fill="none" stroke="#C9923A" stroke-width=".8" opacity=".4"/>
+      </g>
+
     </svg>
-    <h1 class="names" aria-label="Jack and Jackline">
-      <span class="n1" data-i18n="groom">Jack</span><span class="amp">&amp;</span><span class="n2" data-i18n="bride">Jackline</span>
-    </h1>
-    <div class="the-date" data-i18n="hero_date">Saturday, <b>October 24, 2026</b> · Charleston, South Carolina</div>
-    <div class="scroll-cue"><span data-i18n="scroll_cue">Scroll</span><span class="stick"></span></div>
-  </div>
-</section>
 
-<!-- ============================== STORY ============================== -->
-<section id="story" class="reveal">
-  <div class="section-head">
-    <div class="eyebrow" data-i18n="story_eyebrow">A Little Backstory</div>
-    <h2 data-i18n="story_title">How It Began</h2>
-    <div class="divider"></div>
-  </div>
-  <div class="story-grid">
-    <p data-i18n="story_p1">
-      What started as a chance introduction at a mutual friend's dinner party quietly became
-      Sunday farmers-market mornings, long drives with no destination, and a promise made
-      somewhere between the second cup of coffee and the first real laugh. Six years, two
-      apartments and one very opinionated cat later, Jack finally asked — and Jackline, of
-      course, already knew what she'd say.
-    </p>
-    <p data-i18n="story_p2">
-      We can't wait to celebrate the next chapter surrounded by the people who mean the most
-      to us — that means you.
-    </p>
-    <div class="signature">Jack &amp; Jackline</div>
-  </div>
-</section>
-
-<!-- ============================== DETAILS / TIMELINE ============================== -->
-<section id="details" class="reveal">
-  <div class="section-head">
-    <div class="eyebrow" data-i18n="details_eyebrow">Save The Date</div>
-    <h2 data-i18n="details_title">Wedding Day Schedule</h2>
-    <div class="divider"></div>
-  </div>
-
-  <div class="timeline stagger">
-    <div class="t-item">
-      <span class="dot"></span>
-      <div class="time" data-i18n="t1_time">4:00 PM</div>
-      <h3 data-i18n="t1_title">Ceremony</h3>
-      <!-- FIELD: venue_name -->
-      <p data-i18n="t1_desc">The Willowbrook Garden Chapel — outdoor ceremony under the old oaks.</p>
+    <!-- Rising invitation card (HTML overlay, shown after flap opens) -->
+    <div class="card-rise">
+      <svg width="28" viewBox="0 0 24 24" fill="none" stroke="#C9923A" stroke-width="1" aria-hidden="true">
+        <path d="M12 21s-8-5.2-8-11.3C4 5.9 7 3 10 4.4 11 5 12 6.4 12 6.4S13 5 14 4.4C17 3 20 5.9 20 9.7 20 15.8 12 21 12 21Z"/>
+      </svg>
+      <div class="mini-names">{{COUPLE_NAMES}}</div>
+      <div class="mini-line"></div>
+      <div class="mini-date">{{WEDDING_DATE}} · {{LOCATION}}</div>
     </div>
-    <div class="t-item">
-      <span class="dot"></span>
-      <div class="time" data-i18n="t2_time">5:00 PM</div>
-      <h3 data-i18n="t2_title">Cocktail Hour</h3>
-      <p data-i18n="t2_desc">Drinks, canapés and live acoustic music on the terrace.</p>
-    </div>
-    <div class="t-item">
-      <span class="dot"></span>
-      <div class="time" data-i18n="t3_time">6:30 PM</div>
-      <h3 data-i18n="t3_title">Reception &amp; Dinner</h3>
-      <p data-i18n="t3_desc">Dinner, toasts and dancing in the Willowbrook Ballroom until midnight.</p>
-    </div>
-    <div class="t-item">
-      <span class="dot"></span>
-      <div class="time" data-i18n="t4_time">Dress Code</div>
-      <h3 data-i18n="t4_title">Garden Formal</h3>
-      <p data-i18n="t4_desc">Think soft palettes and comfortable shoes — the ceremony is on the lawn.</p>
-    </div>
-  </div>
 
-  <div class="venue-card reveal">
-    <div class="eyebrow" data-i18n="venue_eyebrow">Venue</div>
-    <!-- FIELD: venue_name / venue_address -->
-    <h3 data-i18n="venue_name">The Willowbrook Estate</h3>
-    <p data-i18n="venue_address">123 Maple Lane, Charleston, SC 29401</p>
-    <a class="btn gold" href="https://maps.google.com" target="_blank" rel="noopener"><span data-i18n="venue_btn">Get Directions</span></a>
-  </div>
-</section>
-
-<!-- ============================== GALLERY ============================== -->
-<section id="gallery" class="reveal">
-  <div class="section-head">
-    <div class="eyebrow" data-i18n="gallery_eyebrow">Moments</div>
-    <h2 data-i18n="gallery_title">Our Gallery</h2>
-    <div class="divider"></div>
-  </div>
-  <div class="gallery-grid stagger">
-    <!-- FIELD: gallery_photo_1..4 — swap each src for the couple's real photo when integrating -->
-    <div class="tile"><img class="art" src="https://stock.adobe.com/search?k=marriage+proposal" alt="Jack and Jackline — the proposal" loading="lazy"><div class="plus">+</div><div class="cap" data-i18n="g1">The Proposal</div></div>
-    <div class="tile"><img class="art" src="https://stock.adobe.com/search?k=engagement+day" alt="Jack and Jackline — engagement day" loading="lazy"><div class="plus">+</div><div class="cap" data-i18n="g2">Engagement Day</div></div>
-    <div class="tile"><img class="art" src="https://stock.adobe.com/search?k=together" alt="Jack and Jackline — together" loading="lazy"><div class="plus">+</div><div class="cap" data-i18n="g3">Together</div></div>
-    <div class="tile"><img class="art" src="https://stock.adobe.com/search?k=forever+starts+here" alt="Jack and Jackline — forever starts here" loading="lazy"><div class="plus">+</div><div class="cap" data-i18n="g4">Forever Starts Here</div></div>
-  </div>
-</section>
-
-<!-- ============================== RSVP ============================== -->
-<section id="rsvp" class="reveal">
-  <div class="section-head">
-    <div class="eyebrow" data-i18n="rsvp_eyebrow">Kindly Reply</div>
-    <h2 data-i18n="rsvp_title">RSVP</h2>
-    <div class="divider"></div>
-    <p style="color:var(--ink-soft);font-size:1rem;" data-i18n="rsvp_note">We'd be delighted if you could join us — please respond by September 20, 2026.</p>
-  </div>
-
-  <form class="rsvp-box" id="rsvp-form">
-    <div class="field">
-      <label data-i18n="f_name">Full Name</label>
-      <input type="text" required placeholder="Your name" data-i18n-ph="f_name_ph">
+    <!-- Wax seal (centered over flap fold) -->
+    <div class="env-seal" id="env-seal" aria-hidden="true">
+      <svg viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sealG" cx="38%" cy="32%" r="65%">
+            <stop offset="0%" stop-color="#A8432A"/>
+            <stop offset="100%" stop-color="#6E2012"/>
+          </radialGradient>
+        </defs>
+        <!-- Sunburst ring -->
+        <g fill="#8B2E1A" opacity=".6">
+          <polygon points="38,2 40,14 38,4" transform="rotate(0 38 38)"/>
+          <polygon points="38,2 40,14 38,4" transform="rotate(30 38 38)"/>
+          <polygon points="38,2 40,14 38,4" transform="rotate(60 38 38)"/>
+          <polygon points="38,2 40,14 38,4" transform="rotate(90 38 38)"/>
+          <polygon points="38,2 40,14 38,4" transform="rotate(120 38 38)"/>
+          <polygon points="38,2 40,14 38,4" transform="rotate(150 38 38)"/>
+          <polygon points="38,2 40,14 38,4" transform="rotate(180 38 38)"/>
+          <polygon points="38,2 40,14 38,4" transform="rotate(210 38 38)"/>
+          <polygon points="38,2 40,14 38,4" transform="rotate(240 38 38)"/>
+          <polygon points="38,2 40,14 38,4" transform="rotate(270 38 38)"/>
+          <polygon points="38,2 40,14 38,4" transform="rotate(300 38 38)"/>
+          <polygon points="38,2 40,14 38,4" transform="rotate(330 38 38)"/>
+        </g>
+        <!-- Main seal disc -->
+        <circle cx="38" cy="38" r="30" fill="url(#sealG)"/>
+        <circle cx="38" cy="38" r="30" fill="none" stroke="#5E1E0E" stroke-width="1.5"/>
+        <circle cx="38" cy="38" r="25" fill="none" stroke="rgba(232,184,109,.35)" stroke-width=".8"/>
+        <!-- Arabic calligraphy: ز (Zawaj = Wedding/Union) -->
+        <text x="38" y="48" text-anchor="middle"
+              font-family="Amiri, serif" font-size="30" fill="#F5EDD6"
+              letter-spacing="2">زواج</text>
+      </svg>
     </div>
-    <div class="field">
-      <label data-i18n="f_email">Email</label>
-      <input type="email" required placeholder="you@example.com">
+
+    <div class="env-hint" id="env-hint">Tap to open · انقر للفتح</div>
+  </div><!-- /.envelope-wrap -->
+</div><!-- /#envelope-screen -->
+
+<!-- =============================== SCROLL STORIES (Pin Container) =============================== -->
+<div id="scroll-stories">
+  <div id="scroll-pin">
+
+    <!-- ─── SCENE 1: HERO ─── -->
+    <div class="scene" id="scene-hero">
+      <div class="bg-pattern" aria-hidden="true"></div>
+
+      <!-- Corner ornaments -->
+      <img class="hero-corner tl" src="assets/corner-motif.svg" alt="" aria-hidden="true">
+      <img class="hero-corner tr" src="assets/corner-motif.svg" alt="" aria-hidden="true">
+      <img class="hero-corner bl" src="assets/corner-motif.svg" alt="" aria-hidden="true">
+      <img class="hero-corner br" src="assets/corner-motif.svg" alt="" aria-hidden="true">
+
+      <div class="hero-inner center">
+        <!-- Eyebrow -->
+        <div class="eyebrow hero-eyebrow" data-i18n="hero_eyebrow">Together with their families</div>
+
+        <!-- Zellige ornament line -->
+        <img class="zellige-line" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
+
+        <!-- Couple Names — {{COUPLE_NAMES}} -->
+        <h1 class="hero-names" aria-label="{{COUPLE_NAMES}}">
+          <span class="n1" data-i18n="groom">{{GROOM_NAME}}</span>
+          <span class="amp">&</span>
+          <span class="n2" data-i18n="bride">{{BRIDE_NAME}}</span>
+        </h1>
+
+        <!-- Wedding Date / Location — {{WEDDING_DATE}} {{LOCATION}} -->
+        <div class="hero-date" data-i18n="hero_date">
+          {{WEDDING_DAY}}, <b>{{WEDDING_DATE}}</b> · {{LOCATION}}
+        </div>
+
+        <!-- Arabic blessing -->
+        <div class="arabic-blessing" data-i18n="hero_blessing" aria-label="In the name of Allah and blessings">
+          بسم الله والبركات
+        </div>
+
+        <!-- Scroll cue -->
+        <div class="scroll-cue">
+          <span data-i18n="scroll_cue">Scroll</span>
+          <span class="stick" aria-hidden="true"></span>
+        </div>
+      </div><!-- /.hero-inner -->
+    </div><!-- /#scene-hero -->
+
+    <!-- ─── SCENE 2: TUNISIAN HERITAGE ─── -->
+    <div class="scene" id="scene-heritage" aria-hidden="true">
+      <!-- Sidi Bou Said architecture silhouette background -->
+      <img id="heritage-bg-img" src="assets/heritage-bg.svg" alt="Tunisian architecture silhouette">
+
+      <!-- Twinkling stars layer (populated by JS) -->
+      <div id="heritage-stars"></div>
+
+      <!-- Heritage content overlay -->
+      <div id="heritage-content">
+        <div class="heritage-eyebrow" data-i18n="heritage_eyebrow">Tunisian Heritage</div>
+        <div class="heritage-title" data-i18n="heritage_title">A Love Rooted in Tradition</div>
+        <div class="heritage-arabic" data-i18n="heritage_arabic">حُبٌّ يعانق الأصالة</div>
+
+        <!-- ═══════════════════════════════════════════
+             ANIMATED COUPLE SVG
+             Groom (left): Traditional Jebba & Chechia
+             Bride (right): Keswa el Kbira & Tajj
+             Both facing each other, hands joined
+             ═══════════════════════════════════════════ -->
+        <div id="couple-svg-wrap">
+          <svg viewBox="0 0 600 580" xmlns="http://www.w3.org/2000/svg" aria-label="Couple in traditional Tunisian wedding dress">
+            <defs>
+              <linearGradient id="jebbaG" x1="0" y1="0" x2="0.3" y2="1">
+                <stop offset="0%" stop-color="#2E6CB8"/>
+                <stop offset="100%" stop-color="#163A6E"/>
+              </linearGradient>
+              <linearGradient id="keswaG" x1="0" y1="0" x2="0.3" y2="1">
+                <stop offset="0%" stop-color="#9A2E18"/>
+                <stop offset="100%" stop-color="#6A1E0C"/>
+              </linearGradient>
+              <linearGradient id="skinG" cx="45%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#E8C090"/>
+                <stop offset="100%" stop-color="#C89868"/>
+              </linearGradient>
+              <radialGradient id="skinRG" cx="45%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#EABC88"/>
+                <stop offset="100%" stop-color="#C8925A"/>
+              </radialGradient>
+              <radialGradient id="goldRG" cx="40%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#F0C870"/>
+                <stop offset="100%" stop-color="#C9923A"/>
+              </radialGradient>
+              <filter id="softShadow">
+                <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="rgba(0,0,0,.5)"/>
+              </filter>
+              <filter id="glow2">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Background halo glow behind couple -->
+            <ellipse cx="300" cy="320" rx="220" ry="260" fill="rgba(201,146,58,.06)"/>
+            <ellipse cx="300" cy="320" rx="180" ry="210" fill="rgba(201,146,58,.04)"/>
+
+            <!-- Decorative arch above couple -->
+            <path d="M60 200 Q300 -60 540 200" fill="none" stroke="#C9923A" stroke-width="1.5" opacity=".35" stroke-dasharray="6,8"/>
+            <path d="M100 210 Q300 -20 500 210" fill="none" stroke="#C9923A" stroke-width=".8" opacity=".2" stroke-dasharray="4,12"/>
+
+            <!-- Stars / sparkles top -->
+            <g fill="#E8B86D" opacity=".7">
+              <polygon points="120,60 123,70 133,70 125,76 128,86 120,80 112,86 115,76 107,70 117,70" transform="scale(.6) translate(-70,-20)"/>
+              <polygon points="440,60 443,70 453,70 445,76 448,86 440,80 432,86 435,76 427,70 437,70" transform="scale(.55) translate(250,-30)"/>
+              <polygon points="300,30 302,38 310,38 304,43 306,51 300,47 294,51 296,43 290,38 298,38" transform="scale(.5) translate(180,-10)"/>
+            </g>
+
+            <!-- ═══ GROOM (centered at x=155) ═══ -->
+            <g id="groom" filter="url(#softShadow)">
+              <!-- Chechia (traditional red conical hat) -->
+              <ellipse cx="155" cy="92" rx="32" ry="14" fill="#7A1E0A" opacity=".9"/>
+              <path d="M123 99 Q155 75 187 99" fill="#8B2E1A"/>
+              <ellipse cx="155" cy="82" rx="30" ry="22" fill="#A03020"/>
+              <!-- Hat band -->
+              <rect x="123" y="97" width="64" height="9" rx="4" fill="#6E1C0A"/>
+              <!-- Gold tassel hanging right -->
+              <line x1="187" y1="90" x2="208" y2="72" stroke="#C9923A" stroke-width="2.2" opacity=".8"/>
+              <circle cx="210" cy="70" r="5" fill="url(#goldRG)" opacity=".9"/>
+              <line x1="210" y1="75" x2="210" y2="88" stroke="#E8B86D" stroke-width="1.2" opacity=".7"/>
+
+              <!-- Head (slightly turned right/toward bride) -->
+              <ellipse cx="160" cy="132" rx="30" ry="34" fill="url(#skinRG)"/>
+              <!-- Ear (left side) -->
+              <ellipse cx="131" cy="135" rx="9" ry="11" fill="#D4A070"/>
+              <!-- Eyebrow -->
+              <path d="M150 118 Q162 114 172 117" fill="none" stroke="#4A3020" stroke-width="2" stroke-linecap="round"/>
+              <!-- Eye (open, almond shaped) -->
+              <ellipse cx="163" cy="124" rx="8" ry="5.5" fill="#1E1A14"/>
+              <ellipse cx="163" cy="124" rx="5" ry="3.5" fill="#2E2420"/>
+              <circle cx="165" cy="122" r="1.5" fill="rgba(255,255,255,.45)"/>
+              <!-- Nose -->
+              <path d="M158 134 Q163 140 168 135" fill="none" stroke="#B08050" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Smile -->
+              <path d="M152 148 Q162 156 172 149" fill="none" stroke="#B08050" stroke-width="2" stroke-linecap="round"/>
+              <!-- Beard (subtle) -->
+              <path d="M135 154 Q155 170 175 155" fill="#3A2815" opacity=".4"/>
+
+              <!-- Neck -->
+              <rect x="147" y="163" width="20" height="20" rx="4" fill="#D4A070"/>
+
+              <!-- Jebba main body (long traditional robe) -->
+              <path d="M105 182 Q155 172 205 182 L220 560 Q155 575 90 560 Z" fill="url(#jebbaG)"/>
+              <!-- Gold collar embroidery -->
+              <path d="M105 182 Q155 172 205 182 L200 208 Q155 198 110 208 Z" fill="#C9923A"/>
+              <!-- Center embroidery line -->
+              <line x1="155" y1="200" x2="155" y2="540" stroke="#E8B86D" stroke-width="2.5" class="embroidery" opacity=".5"/>
+              <line x1="143" y1="200" x2="143" y2="540" stroke="#C9923A" stroke-width="1" class="embroidery" opacity=".3"/>
+              <line x1="167" y1="200" x2="167" y2="540" stroke="#C9923A" stroke-width="1" class="embroidery" opacity=".3"/>
+              <!-- Cross stitch embroidery bands -->
+              <path d="M110 280 Q155 272 200 280" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery" opacity=".4"/>
+              <path d="M108 286 Q155 278 202 286" fill="none" stroke="#C9923A" stroke-width=".8" opacity=".3"/>
+              <path d="M110 420 Q155 412 200 420" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery" opacity=".4"/>
+              <!-- Diamond embroidery motif center chest -->
+              <path d="M145 240 L155 220 L165 240 L155 260 Z" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery" opacity=".5"/>
+              <circle cx="155" cy="240" r="4" fill="#E8B86D" opacity=".4"/>
+
+              <!-- Left arm (down, sleeve) -->
+              <path d="M105 210 L78 380" stroke="#1E4E8C" stroke-width="28" stroke-linecap="round"/>
+              <!-- Left hand -->
+              <ellipse cx="75" cy="394" rx="18" ry="14" fill="url(#skinRG)"/>
+
+              <!-- Right arm (extended toward bride) -->
+              <path d="M205 210 Q270 255 315 300" stroke="#1E4E8C" stroke-width="26" stroke-linecap="round" fill="none"/>
+              <!-- Right hand -->
+              <ellipse cx="320" cy="308" rx="19" ry="14" fill="url(#skinRG)"/>
+            </g>
+
+            <!-- ═══ BRIDE (centered at x=445) ═══ -->
+            <g id="bride" filter="url(#softShadow)">
+              <!-- Tajj (traditional bridal headdress / crown) -->
+              <path d="M410 72 Q445 48 480 72 L478 95 Q445 82 412 95 Z" fill="#C9923A"/>
+              <!-- Crown gems -->
+              <ellipse cx="420" cy="78" rx="6" ry="5" fill="#E8B86D" opacity=".9"/>
+              <ellipse cx="445" cy="66" rx="7" ry="6" fill="#E8B86D" opacity=".95"/>
+              <ellipse cx="470" cy="78" rx="6" ry="5" fill="#E8B86D" opacity=".9"/>
+              <circle cx="420" cy="78" r="2" fill="#fff" opacity=".6"/>
+              <circle cx="445" cy="66" r="2.5" fill="#fff" opacity=".6"/>
+              <circle cx="470" cy="78" r="2" fill="#fff" opacity=".6"/>
+              <!-- Crown upright points -->
+              <path d="M420 72 L418 54 L426 64 Z" fill="#C9923A" opacity=".8"/>
+              <path d="M445 65 L443 46 L451 56 Z" fill="#C9923A" opacity=".85"/>
+              <path d="M470 72 L468 54 L476 64 Z" fill="#C9923A" opacity=".8"/>
+
+              <!-- Veil (flowing, animated) -->
+              <path class="bride-veil" d="M408 92 L378 230 Q445 215 515 230 L485 92" fill="rgba(245,237,214,.45)"/>
+              <path class="bride-veil" d="M408 92 L382 240 Q445 225 510 240 L485 92"
+                    fill="none" stroke="rgba(201,146,58,.18)" stroke-width="1"/>
+
+              <!-- Head (slightly turned left/toward groom) -->
+              <ellipse cx="440" cy="132" rx="30" ry="34" fill="url(#skinRG)"/>
+              <!-- Ear (right side) -->
+              <ellipse cx="469" cy="135" rx="9" ry="11" fill="#D4A070"/>
+              <!-- Eyebrow (arched) -->
+              <path d="M428 117 Q438 112 450 116" fill="none" stroke="#4A3020" stroke-width="2" stroke-linecap="round"/>
+              <!-- Eye with kohl -->
+              <ellipse cx="437" cy="124" rx="8" ry="5.5" fill="#1E1A14"/>
+              <ellipse cx="437" cy="124" rx="5" ry="3.5" fill="#2E2420"/>
+              <circle cx="435" cy="122" r="1.5" fill="rgba(255,255,255,.45)"/>
+              <!-- Kohl line -->
+              <path d="M427 123 Q437 120 448 123" fill="none" stroke="#1E1A14" stroke-width="1.3" opacity=".55"/>
+              <!-- Nose -->
+              <path d="M432 134 Q437 140 442 135" fill="none" stroke="#B08050" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Smile (joyful) -->
+              <path d="M428 149 Q438 158 448 150" fill="none" stroke="#B08050" stroke-width="2" stroke-linecap="round"/>
+              <!-- Cheek blush (subtle) -->
+              <ellipse cx="424" cy="140" rx="9" ry="5" fill="#E09878" opacity=".2"/>
+
+              <!-- Neck -->
+              <rect x="432" y="163" width="20" height="20" rx="4" fill="#D4A070"/>
+              <!-- Necklace -->
+              <path d="M428 170 Q445 182 462 170" fill="none" stroke="#C9923A" stroke-width="2.2"/>
+              <circle cx="445" cy="184" r="6" fill="url(#goldRG)"/>
+              <circle cx="431" cy="174" r="3" fill="#E8B86D"/>
+              <circle cx="459" cy="174" r="3" fill="#E8B86D"/>
+
+              <!-- Keswa el Kbira main body -->
+              <path d="M395 182 Q445 170 495 182 L512 560 Q445 578 378 560 Z" fill="url(#keswaG)"/>
+              <!-- Keswa gold brocade chest panel -->
+              <path d="M395 182 Q445 170 495 182 L490 330 Q445 342 400 330 Z" fill="#C9923A" opacity=".22"/>
+              <!-- Gold collar -->
+              <path d="M395 182 Q445 170 495 182 L490 208 Q445 198 400 208 Z" fill="#C9923A"/>
+              <!-- Vertical embroidery (center) -->
+              <line x1="445" y1="200" x2="445" y2="540" stroke="#E8B86D" stroke-width="2.5" class="embroidery" opacity=".5"/>
+              <line x1="433" y1="200" x2="433" y2="540" stroke="#E8B86D" stroke-width="1" class="embroidery" opacity=".3"/>
+              <line x1="457" y1="200" x2="457" y2="540" stroke="#E8B86D" stroke-width="1" class="embroidery" opacity=".3"/>
+              <!-- Horizontal gold bands (Keswa signature) -->
+              <path d="M400 280 Q445 270 490 280" fill="none" stroke="#E8B86D" stroke-width="2" class="embroidery" opacity=".45"/>
+              <path d="M398 290 Q445 280 492 290" fill="none" stroke="#C9923A" stroke-width=".8" opacity=".3"/>
+              <path d="M400 370 Q445 360 490 370" fill="none" stroke="#E8B86D" stroke-width="2" class="embroidery" opacity=".4"/>
+              <path d="M400 378 Q445 368 490 378" fill="none" stroke="#C9923A" stroke-width=".8" opacity=".3"/>
+              <path d="M400 470 Q445 460 490 470" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery" opacity=".35"/>
+              <!-- Diamond motif center chest -->
+              <path d="M434 248 L445 226 L456 248 L445 270 Z" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery" opacity=".5"/>
+              <circle cx="445" cy="248" r="4" fill="#E8B86D" opacity=".4"/>
+
+              <!-- Right arm (down, sleeve) -->
+              <path d="M495 210 L522 380" stroke="#8B2E1A" stroke-width="28" stroke-linecap="round"/>
+              <!-- Right hand -->
+              <ellipse cx="525" cy="394" rx="18" ry="14" fill="url(#skinRG)"/>
+
+              <!-- Left arm (extended toward groom) -->
+              <path d="M395 210 Q330 255 285 300" stroke="#8B2E1A" stroke-width="26" stroke-linecap="round" fill="none"/>
+              <!-- Left hand -->
+              <ellipse cx="280" cy="308" rx="19" ry="14" fill="url(#skinRG)"/>
+            </g>
+
+            <!-- ═══ JOINED HANDS (center, ~x=300, y=308) ═══ -->
+            <g id="joined-hands" transform="translate(300, 308)">
+              <!-- Henna-covered joining area -->
+              <ellipse cx="0" cy="0" rx="42" ry="18" fill="url(#skinRG)" opacity=".7"/>
+              <!-- Henna pattern -->
+              <path d="M-28 0 Q-14 -8 0 0 Q14 8 28 0" fill="none" stroke="#8B2E1A" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>
+              <path d="M-20 4 Q0 -5 20 4" fill="none" stroke="#8B2E1A" stroke-width="1" opacity=".4" stroke-linecap="round"/>
+              <circle cx="-8" cy="-3" r="2" fill="#8B2E1A" opacity=".4"/>
+              <circle cx="8" cy="-3" r="2" fill="#8B2E1A" opacity=".4"/>
+              <circle cx="0" cy="4" r="2" fill="#8B2E1A" opacity=".4"/>
+
+              <!-- Heart above joined hands -->
+              <path d="M-14 -38 C-14 -54 0 -60 0 -44 C0 -60 14 -54 14 -38 C14 -22 0 -10 0 -7 C0 -10 -14 -22 -14 -38Z"
+                    fill="#C0522A" opacity=".75"/>
+              <path d="M-10 -42 C-10 -50 0 -53 0 -44 C0 -53 10 -50 10 -42" fill="rgba(255,255,255,.12)"/>
+
+              <!-- Sparkles / animated stars around hands -->
+              <g class="hand-sparkle" style="--sd:2.2s;--sdelay:0s">
+                <polygon points="-52,-18 -50,-12 -44,-12 -48,-8 -46,-2 -52,-6 -58,-2 -56,-8 -60,-12 -54,-12"
+                         fill="#E8B86D" transform="scale(.6)"/>
+              </g>
+              <g class="hand-sparkle" style="--sd:1.9s;--sdelay:.7s">
+                <polygon points="52,-15 54,-9 60,-9 56,-5 58,1 52,-3 46,1 48,-5 44,-9 50,-9"
+                         fill="#E8B86D" transform="scale(.55)"/>
+              </g>
+              <g class="hand-sparkle" style="--sd:2.8s;--sdelay:1.4s">
+                <polygon points="0,-72 2,-65 9,-65 4,-61 6,-54 0,-58 -6,-54 -4,-61 -9,-65 -2,-65"
+                         fill="#F5D9A8" transform="scale(.5)"/>
+              </g>
+              <g class="hand-sparkle" style="--sd:2s;--sdelay:.4s">
+                <circle cx="-62" cy="10" r="3.5" fill="#C9923A"/>
+              </g>
+              <g class="hand-sparkle" style="--sd:2.5s;--sdelay:1s">
+                <circle cx="62" cy="8" r="3" fill="#C9923A"/>
+              </g>
+            </g><!-- /#joined-hands -->
+
+            <!-- Jasmine garland between couple at mid-body -->
+            <path d="M120 400 Q220 365 300 372 Q380 365 480 400"
+                  fill="none" stroke="#5A8A7A" stroke-width="1.8" opacity=".35" stroke-dasharray="4,10"/>
+            <circle cx="185" cy="367" r="7" fill="white" opacity=".55"/>
+            <circle cx="300" cy="370" r="8" fill="white" opacity=".55"/>
+            <circle cx="415" cy="367" r="7" fill="white" opacity=".55"/>
+            <circle cx="242" cy="363" r="5" fill="white" opacity=".4"/>
+            <circle cx="358" cy="363" r="5" fill="white" opacity=".4"/>
+
+            <!-- Ground shadow -->
+            <ellipse cx="300" cy="565" rx="210" ry="15" fill="rgba(0,0,0,.28)"/>
+          </svg>
+        </div><!-- /#couple-svg-wrap -->
+      </div><!-- /#heritage-content -->
+    </div><!-- /#scene-heritage -->
+
+  </div><!-- /#scroll-pin -->
+</div><!-- /#scroll-stories -->
+
+<!-- =============================== MAIN CONTENT =============================== -->
+<main id="site-content">
+
+  <!-- ─── STORY ─── -->
+  <section id="story" class="reveal">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="story_eyebrow">A Little Backstory</div>
+      <h2 data-i18n="story_title">How It Began</h2>
+      <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
     </div>
-    <div class="field">
-      <label data-i18n="f_attend">Will you attend?</label>
-      <div class="attend-row">
-        <button type="button" class="attend-opt" data-val="yes" data-i18n="f_yes">Joyfully Accept</button>
-        <button type="button" class="attend-opt" data-val="no" data-i18n="f_no">Regretfully Decline</button>
+
+    <div class="story-grid stagger">
+      <p data-i18n="story_p1">
+        What started as a quiet afternoon in the medina, browsing through Tunisian crafts and
+        jasmine garlands, grew into something extraordinary. They found each other among the
+        saffron and henna, the call to prayer and the sea breeze — and knew.
+      </p>
+      <p data-i18n="story_p2">
+        Six seasons later, surrounded by the warmth of family and the fragrance of jasmine,
+        they now invite you to witness the beginning of forever.
+      </p>
+      <!-- Arabic poetic line -->
+      <div class="story-arabic" data-i18n="story_arabic">قصتنا بدأت في الياسمين</div>
+      <!-- {{COUPLE_NAMES}} signature -->
+      <div class="story-signature f-script">{{COUPLE_NAMES}}</div>
+    </div>
+  </section>
+
+  <!-- ─── DETAILS / TIMELINE ─── -->
+  <section id="details" class="reveal">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="details_eyebrow">Save The Date</div>
+      <h2 data-i18n="details_title">Wedding Day Schedule</h2>
+      <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
+    </div>
+
+    <div class="timeline stagger">
+      <!-- {{T1_TIME}} Ceremony -->
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-time" data-i18n="t1_time">{{T1_TIME}}</div>
+        <h3 data-i18n="t1_title">Aqd al-Nikah (Ceremony)</h3>
+        <!-- FIELD: venue_name -->
+        <p data-i18n="t1_desc">{{VENUE_NAME}} — Traditional Tunisian ceremony with recitation and blessings.</p>
+      </div>
+      <!-- {{T2_TIME}} Zaffa -->
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-time" data-i18n="t2_time">{{T2_TIME}}</div>
+        <h3 data-i18n="t2_title">Zaffa &amp; Celebration</h3>
+        <p data-i18n="t2_desc">The joyful procession of the bride, with mzwed music and ululations.</p>
+      </div>
+      <!-- {{T3_TIME}} Banquet -->
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-time" data-i18n="t3_time">{{T3_TIME}}</div>
+        <h3 data-i18n="t3_title">Banquet &amp; Festivities</h3>
+        <p data-i18n="t3_desc">A lavish dinner with Tunisian cuisine, music and dancing until dawn.</p>
+      </div>
+      <!-- Dress Code -->
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-time" data-i18n="t4_time">Dress Code</div>
+        <h3 data-i18n="t4_title">Traditional Elegance</h3>
+        <p data-i18n="t4_desc">Traditional Tunisian attire welcomed and celebrated. Semi-formal also welcomed.</p>
       </div>
     </div>
-    <div class="field">
-      <label data-i18n="f_guests">Number of Guests</label>
-      <select>
-        <option>1</option><option>2</option><option>3</option><option>4</option>
-      </select>
-    </div>
-    <div class="field">
-      <label data-i18n="f_msg">Message for the Couple (optional)</label>
-      <textarea placeholder="Leave a wish for Jack &amp; Jackline..."></textarea>
-    </div>
-    <button type="submit" class="btn" id="rsvp-submit"><span data-i18n="f_submit">Send RSVP</span></button>
 
-    <div class="thankyou" id="thankyou">
-      <div class="script" data-i18n="thanks_title">Thank you!</div>
-      <p style="color:var(--ink-soft);" data-i18n="thanks_body">Your response has been received. We can't wait to celebrate with you.</p>
+    <!-- FIELD: venue_name / venue_address -->
+    <div class="venue-card reveal">
+      <div class="eyebrow" data-i18n="venue_eyebrow">Venue</div>
+      <h3 data-i18n="venue_name">{{VENUE_NAME}}</h3>
+      <p data-i18n="venue_address">{{VENUE_ADDRESS}}</p>
+      <a class="btn gold" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="venue_btn">Get Directions</span>
+      </a>
     </div>
-  </form>
-</section>
-</main>
+  </section>
 
-<!-- ============================== FOOTER ============================== -->
+  <!-- ─── GALLERY ─── -->
+  <section id="gallery" class="reveal">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="gallery_eyebrow">Our Moments</div>
+      <h2 data-i18n="gallery_title">Gallery</h2>
+      <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
+    </div>
+
+    <div class="gallery-grid">
+      <!-- FIELD: gallery_photo_1 — swap tile-art-bg with <img class="tile-art"> for real photo -->
+      <div class="tile" id="tile-1">
+        <div class="tile-art-bg tile-art"></div>
+        <!-- SVG art placeholder: "The Proposal" moon scene -->
+        <div class="tile-placeholder">
+          <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <circle cx="44" cy="16" r="12" fill="rgba(245,237,214,.6)"/>
+            <circle cx="50" cy="11" r="11" fill="rgba(14,36,88,.7)"/>
+            <!-- Two silhouettes under moon -->
+            <ellipse cx="22" cy="48" rx="7" ry="9" fill="rgba(245,237,214,.5)"/>
+            <ellipse cx="38" cy="48" rx="7" ry="9" fill="rgba(245,237,214,.5)"/>
+            <line x1="29" y1="44" x2="31" y2="44" stroke="rgba(245,237,214,.6)" stroke-width="2"/>
+          </svg>
+          <span>{{PHOTO_1}}</span>
+        </div>
+        <div class="tile-overlay"></div>
+        <div class="tile-cap" data-i18n="g1">The Proposal</div>
+      </div>
+
+      <!-- FIELD: gallery_photo_2 -->
+      <div class="tile" id="tile-2">
+        <div class="tile-art-bg tile-art"></div>
+        <!-- SVG: Henna hand art (Engagement/Khotba) -->
+        <div class="tile-placeholder">
+          <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <path d="M30 52 Q18 44 14 32 Q10 20 20 16 Q26 14 30 20 Q34 14 40 16 Q50 20 46 32 Q42 44 30 52Z"
+                  fill="rgba(245,237,214,.4)" stroke="rgba(201,146,58,.6)" stroke-width="1.2"/>
+            <path d="M24 30 Q30 22 36 30" fill="none" stroke="rgba(201,146,58,.7)" stroke-width="1.2"/>
+            <circle cx="30" cy="35" r="3" fill="rgba(201,146,58,.6)"/>
+            <path d="M22 38 Q30 42 38 38" fill="none" stroke="rgba(201,146,58,.5)" stroke-width="1"/>
+          </svg>
+          <span>{{PHOTO_2}}</span>
+        </div>
+        <div class="tile-overlay"></div>
+        <div class="tile-cap" data-i18n="g2">Engagement (Khotba)</div>
+      </div>
+
+      <!-- FIELD: gallery_photo_3 -->
+      <div class="tile" id="tile-3">
+        <div class="tile-art-bg tile-art"></div>
+        <!-- SVG: Walking together / jasmine -->
+        <div class="tile-placeholder">
+          <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <!-- Two jasmine flowers -->
+            <g transform="translate(18,28) scale(.7)">
+              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(0)"/>
+              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(288)"/>
+              <circle cx="0" cy="0" r="5" fill="rgba(201,146,58,.8)"/>
+            </g>
+            <g transform="translate(42,26) scale(.65)">
+              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(36)"/>
+              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(108)"/>
+              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(180)"/>
+              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(252)"/>
+              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(324)"/>
+              <circle cx="0" cy="0" r="4.5" fill="rgba(201,146,58,.8)"/>
+            </g>
+            <!-- Heart -->
+            <path d="M26 16 C26 10 34 10 34 16 C34 22 30 28 30 28 C30 28 26 22 26 16Z" fill="rgba(192,82,42,.65)"/>
+          </svg>
+          <span>{{PHOTO_3}}</span>
+        </div>
+        <div class="tile-overlay"></div>
+        <div class="tile-cap" data-i18n="g3">Together</div>
+      </div>
+
+      <!-- FIELD: gallery_photo_4 -->
+      <div class="tile" id="tile-4">
+        <div class="tile-art-bg tile-art"></div>
+        <!-- SVG: Eight-pointed star / "Forever" motif -->
+        <div class="tile-placeholder">
+          <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <polygon points="30,4 34,18 48,18 37,26 41,40 30,32 19,40 23,26 12,18 26,18"
+                     fill="rgba(232,184,109,.55)" stroke="rgba(201,146,58,.6)" stroke-width="1"/>
+            <polygon points="30,14 33,22 41,22 35,27 37,35 30,30 23,35 25,27 19,22 27,22"
+                     fill="rgba(245,237,214,.4)"/>
+            <circle cx="30" cy="30" r="4" fill="rgba(201,146,58,.8)"/>
+            <circle cx="30" cy="56" r="2.5" fill="rgba(201,146,58,.5)"/>
+            <circle cx="8" cy="44" r="2" fill="rgba(201,146,58,.4)"/>
+            <circle cx="52" cy="44" r="2" fill="rgba(201,146,58,.4)"/>
+          </svg>
+          <span>{{PHOTO_4}}</span>
+        </div>
+        <div class="tile-overlay"></div>
+        <div class="tile-cap" data-i18n="g4">Forever Starts Here</div>
+      </div>
+    </div><!-- /.gallery-grid -->
+  </section>
+
+  <!-- ─── RSVP ─── -->
+  <section id="rsvp" class="reveal">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="rsvp_eyebrow">Kindly Reply</div>
+      <h2 data-i18n="rsvp_title">RSVP</h2>
+      <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
+      <!-- FIELD: rsvp_deadline -->
+      <p style="color:var(--ink-soft);font-size:1rem;margin-top:12px;" data-i18n="rsvp_note">
+        We would be honoured by your presence — please respond by {{RSVP_DEADLINE}}.
+      </p>
+    </div>
+
+    <form class="rsvp-box" id="rsvp-form" novalidate>
+      <!-- FIELD: guest_name -->
+      <div class="field">
+        <label data-i18n="f_name">Full Name</label>
+        <input type="text" required data-i18n-ph="f_name_ph" placeholder="Your name" autocomplete="name">
+      </div>
+      <!-- FIELD: guest_email -->
+      <div class="field">
+        <label data-i18n="f_email">Email</label>
+        <input type="email" required placeholder="you@example.com" autocomplete="email">
+      </div>
+      <!-- FIELD: attendance -->
+      <div class="field">
+        <label data-i18n="f_attend">Will you attend?</label>
+        <div class="attend-row">
+          <button type="button" class="attend-opt" data-val="yes" data-i18n="f_yes">Joyfully Accept</button>
+          <button type="button" class="attend-opt" data-val="no"  data-i18n="f_no">Regretfully Decline</button>
+        </div>
+      </div>
+      <!-- FIELD: guest_count -->
+      <div class="field">
+        <label data-i18n="f_guests">Number of Guests</label>
+        <select autocomplete="off">
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+        </select>
+      </div>
+      <!-- FIELD: message -->
+      <div class="field">
+        <label data-i18n="f_msg">Message for the Couple (optional)</label>
+        <textarea placeholder="Leave a wish..." data-i18n-ph="f_msg"></textarea>
+      </div>
+      <button type="submit" class="btn henna" id="rsvp-submit">
+        <span data-i18n="f_submit">Send RSVP</span>
+      </button>
+
+      <div class="thankyou" id="thankyou">
+        <div class="f-script" style="font-size:2rem;color:var(--henna);" data-i18n="thanks_title">Shukran! Thank you!</div>
+        <p style="color:var(--ink-soft);margin-top:8px;font-size:1rem;" data-i18n="thanks_body">
+          Your response has been received with joy. We cannot wait to celebrate with you.
+        </p>
+      </div>
+    </form>
+  </section>
+
+</main><!-- /#site-content -->
+
+<!-- =============================== FOOTER =============================== -->
 <footer id="footer">
-  <div class="script">Jack &amp; Jackline</div>
-  <div class="hashtag" data-i18n="hashtag">#JackAndJackline2026</div>
+  <!-- FIELD: couple_names / hashtag -->
+  <div class="foot-script f-script">{{COUPLE_NAMES}}</div>
+  <div class="foot-hashtag" data-i18n="hashtag">#{{HASHTAG}}</div>
 
-  <div class="countdown" id="countdown">
-    <div class="box"><div class="num" id="cd-days">00</div><div class="lab" data-i18n="cd_days">Days</div></div>
-    <div class="box"><div class="num" id="cd-hours">00</div><div class="lab" data-i18n="cd_hours">Hours</div></div>
-    <div class="box"><div class="num" id="cd-mins">00</div><div class="lab" data-i18n="cd_mins">Minutes</div></div>
-    <div class="box"><div class="num" id="cd-secs">00</div><div class="lab" data-i18n="cd_secs">Seconds</div></div>
+  <div class="countdown" id="countdown" aria-live="polite" aria-label="Countdown to wedding day">
+    <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-lab" data-i18n="cd_days">Days</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-lab" data-i18n="cd_hours">Hours</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-lab" data-i18n="cd_mins">Minutes</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-lab" data-i18n="cd_secs">Seconds</div></div>
   </div>
 
-  <div class="foot-links">
-    <a href="#story" data-i18n="nav_story">Our Story</a>
+  <nav class="foot-links">
+    <a href="#story"   data-i18n="nav_story">Our Story</a>
     <a href="#details" data-i18n="nav_details">Details</a>
     <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
-    <a href="#rsvp" data-i18n="nav_rsvp">RSVP</a>
-  </div>
+    <a href="#rsvp"    data-i18n="nav_rsvp">RSVP</a>
+  </nav>
 
   <div class="credit">Designed &amp; Developed by <b>Usama Ghaffar</b> — Frontend Developer</div>
 </footer>
 
-<div id="petals"></div>
+<!-- Falling petals layer -->
+<div id="petals" aria-hidden="true"></div>
+
+<!-- Back to top -->
 <button id="to-top" type="button" aria-label="Back to top">
-  <svg width="16" viewBox="0 0 24 24" fill="none" stroke="#2B2A28" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg width="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
 </button>
 
-<script>
-(function(){
-  "use strict";
-
-  /* ---------- CONFIG ---------- */
-  var WEDDING_DATE_ISO = "2026-10-24T16:00:00"; // FIELD: wedding_date_time
-
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- ENVELOPE INTRO ---------- */
-  var envWrap   = document.getElementById('envelope-wrap');
-  var envScreen = document.getElementById('envelope-screen');
-  var envSeal   = document.getElementById('env-seal');
-  var enterBtn  = document.getElementById('enter-full');
-  var siteNav   = document.getElementById('site-nav');
-
-  function openEnvelope(){
-    if (envWrap.classList.contains('env-open')) return;
-    envWrap.classList.add('env-open');
-  }
-  envSeal.addEventListener('click', openEnvelope);
-  envWrap.addEventListener('click', function(e){
-    if (!envWrap.classList.contains('env-open')) openEnvelope();
-  });
-
-  function enterSite(){
-    envScreen.classList.add('hide');
-    siteNav.classList.add('show');
-    document.body.style.overflow = '';
-    setTimeout(function(){ envScreen.style.display = 'none'; }, 950);
-  }
-  enterBtn.addEventListener('click', enterSite);
-
-  // Lock scroll until the envelope opens (mobile-friendly, no jank)
-  document.body.style.overflow = 'hidden';
-
-  // Fallback: auto-open after a few seconds so the page never feels "stuck"
-  setTimeout(function(){ if(!envWrap.classList.contains('env-open')) openEnvelope(); }, 4200);
-
-  /* ---------- SCROLL PROGRESS + NAV SOLID STATE ---------- */
-  var progress = document.getElementById('progress');
-  var toTop = document.getElementById('to-top');
-  window.addEventListener('scroll', function(){
-    var h = document.documentElement;
-    var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
-    progress.style.width = scrolled + '%';
-    if (h.scrollTop > 60) { siteNav.classList.add('solid'); toTop.classList.add('show'); }
-    else { siteNav.classList.remove('solid'); toTop.classList.remove('show'); }
-  }, { passive:true });
-  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
-
-  /* ---------- SCROLL REVEALS ---------- */
-  var revealEls = document.querySelectorAll('.reveal, .stagger');
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (entry.isIntersecting){
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold:.18 });
-  revealEls.forEach(function(el){ io.observe(el); });
-
-  /* ---------- AMBIENT PETALS ---------- */
-  var petalHost = document.getElementById('petals');
-  var maxPetals = window.innerWidth < 640 ? 10 : 20;
-  function spawnPetal(){
-    if (reduceMotion) return;
-    var p = document.createElement('div');
-    p.className = 'petal';
-    var size = 6 + Math.random()*8;
-    p.style.width = size + 'px';
-    p.style.height = size + 'px';
-    p.style.left = Math.random()*100 + 'vw';
-    p.style.background = Math.random() > .5 ? 'var(--rose)' : 'var(--gold-bright)';
-    var fallDur = 9 + Math.random()*8;
-    var swayDur = 3 + Math.random()*2;
-    p.style.animationDuration = fallDur + 's, ' + swayDur + 's';
-    p.style.opacity = (0.4 + Math.random()*0.4).toFixed(2);
-    petalHost.appendChild(p);
-    setTimeout(function(){ p.remove(); }, fallDur*1000 + 200);
-  }
-  if (!reduceMotion){
-    for (var i=0;i<maxPetals;i++){ setTimeout(spawnPetal, i*700); }
-    setInterval(function(){
-      if (petalHost.childElementCount < maxPetals) spawnPetal();
-    }, 1400);
-  }
-
-  /* ---------- RSVP FORM ---------- */
-  var attendButtons = document.querySelectorAll('.attend-opt');
-  attendButtons.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      attendButtons.forEach(function(b){ b.classList.remove('selected'); });
-      btn.classList.add('selected');
-    });
-  });
-  var form = document.getElementById('rsvp-form');
-  var thankyou = document.getElementById('thankyou');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    thankyou.classList.add('show');
-    form.querySelectorAll('input,textarea,select,button.attend-opt').forEach(function(el){ el.disabled = true; });
-    document.getElementById('rsvp-submit').style.opacity = '.6';
-    thankyou.scrollIntoView({behavior:'smooth', block:'nearest'});
-  });
-
-  /* ---------- COUNTDOWN ---------- */
-  var weddingDate = new Date(WEDDING_DATE_ISO).getTime();
-  var dEl = document.getElementById('cd-days'),
-      hEl = document.getElementById('cd-hours'),
-      mEl = document.getElementById('cd-mins'),
-      sEl = document.getElementById('cd-secs');
-  function pad(n){ return String(n).padStart(2,'0'); }
-  function tickCountdown(){
-    var diff = weddingDate - Date.now();
-    if (diff < 0) diff = 0;
-    var days = Math.floor(diff / 86400000);
-    var hours = Math.floor((diff % 86400000) / 3600000);
-    var mins  = Math.floor((diff % 3600000) / 60000);
-    var secs  = Math.floor((diff % 60000) / 1000);
-    dEl.textContent = pad(days); hEl.textContent = pad(hours);
-    mEl.textContent = pad(mins); sEl.textContent = pad(secs);
-  }
-  tickCountdown();
-  setInterval(tickCountdown, 1000);
-
-  /* ---------- RTL / LANGUAGE TOGGLE ---------- */
-  var translations = {
-    en: {
-      brand:"Jack & Jackline", nav_story:"Our Story", nav_details:"Details", nav_gallery:"Gallery", nav_rsvp:"RSVP",
-      hero_eyebrow:"Together with their families", groom:"Jack", bride:"Jackline",
-      hero_date:"Saturday, <b>October 24, 2026</b> · Charleston, South Carolina",
-      scroll_cue:"Scroll",
-      story_eyebrow:"A Little Backstory", story_title:"How It Began",
-      story_p1:"What started as a chance introduction at a mutual friend's dinner party quietly became Sunday farmers-market mornings, long drives with no destination, and a promise made somewhere between the second cup of coffee and the first real laugh. Six years, two apartments and one very opinionated cat later, Jack finally asked — and Jackline, of course, already knew what she'd say.",
-      story_p2:"We can't wait to celebrate the next chapter surrounded by the people who mean the most to us — that means you.",
-      details_eyebrow:"Save The Date", details_title:"Wedding Day Schedule",
-      t1_time:"4:00 PM", t1_title:"Ceremony", t1_desc:"The Willowbrook Garden Chapel — outdoor ceremony under the old oaks.",
-      t2_time:"5:00 PM", t2_title:"Cocktail Hour", t2_desc:"Drinks, canapés and live acoustic music on the terrace.",
-      t3_time:"6:30 PM", t3_title:"Reception & Dinner", t3_desc:"Dinner, toasts and dancing in the Willowbrook Ballroom until midnight.",
-      t4_time:"Dress Code", t4_title:"Garden Formal", t4_desc:"Think soft palettes and comfortable shoes — the ceremony is on the lawn.",
-      venue_eyebrow:"Venue", venue_name:"The Willowbrook Estate", venue_address:"123 Maple Lane, Charleston, SC 29401", venue_btn:"Get Directions",
-      gallery_eyebrow:"Moments", gallery_title:"Our Gallery",
-      g1:"The Proposal", g2:"Engagement Day", g3:"Together", g4:"Forever Starts Here",
-      rsvp_eyebrow:"Kindly Reply", rsvp_title:"RSVP", rsvp_note:"We'd be delighted if you could join us — please respond by September 20, 2026.",
-      f_name:"Full Name", f_name_ph:"Your name", f_email:"Email", f_attend:"Will you attend?",
-      f_yes:"Joyfully Accept", f_no:"Regretfully Decline", f_guests:"Number of Guests",
-      f_msg:"Message for the Couple (optional)", f_submit:"Send RSVP",
-      thanks_title:"Thank you!", thanks_body:"Your response has been received. We can't wait to celebrate with you.",
-      hashtag:"#JackAndJackline2026", cd_days:"Days", cd_hours:"Hours", cd_mins:"Minutes", cd_secs:"Seconds"
-    },
-    ar: {
-      brand:"جاك وجاكلين", nav_story:"قصتنا", nav_details:"التفاصيل", nav_gallery:"معرض الصور", nav_rsvp:"الحضور",
-      hero_eyebrow:"بمشاركة عائلتينا الكريمتين", groom:"جاك", bride:"جاكلين",
-      hero_date:"السبت، <b>24 أكتوبر 2026</b> · تشارلستون، كارولاينا الجنوبية",
-      scroll_cue:"مرر للأسفل",
-      story_eyebrow:"كيف بدأت القصة", story_title:"بداية حكايتنا",
-      story_p1:"بدأت القصة بلقاء عابر في عشاء لأصدقاء مشتركين، ثم تحولت إلى صباحات الأحد في السوق، ورحلات طويلة بلا وجهة، ووعد صغير وُلد بين فنجان قهوة وضحكة صادقة. بعد ست سنوات وشقتين وقطة صعبة الإرضاء، تقدّم جاك أخيرًا — وبالطبع، كانت جاكلين تعرف إجابتها مسبقًا.",
-      story_p2:"لا يسعنا الانتظار للاحتفال بهذا الفصل الجديد محاطين بأعز الناس إلينا — وأنتم منهم.",
-      details_eyebrow:"احفظوا الموعد", details_title:"برنامج يوم الزفاف",
-      t1_time:"٤:٠٠ مساءً", t1_title:"حفل الزفاف", t1_desc:"كنيسة حدائق ويلوبروك — حفل خارجي تحت أشجار البلوط العريقة.",
-      t2_time:"٥:٠٠ مساءً", t2_title:"ساعة الكوكتيل", t2_desc:"مشروبات ومقبلات وموسيقى حية على التراس.",
-      t3_time:"٦:٣٠ مساءً", t3_title:"حفل الاستقبال والعشاء", t3_desc:"عشاء ونخب ورقص في قاعة ويلوبروك حتى منتصف الليل.",
-      t4_time:"قواعد اللباس", t4_title:"أناقة الحدائق", t4_desc:"ألوان هادئة وأحذية مريحة — فالحفل يُقام على العشب.",
-      venue_eyebrow:"المكان", venue_name:"عزبة ويلوبروك", venue_address:"123 شارع مابل، تشارلستون، ساوث كارولاينا 29401", venue_btn:"احصل على الاتجاهات",
-      gallery_eyebrow:"لحظات", gallery_title:"معرض صورنا",
-      g1:"لحظة الخطوبة", g2:"يوم الخطوبة", g3:"معًا", g4:"هنا تبدأ الأبدية",
-      rsvp_eyebrow:"يسعدنا ردكم", rsvp_title:"تأكيد الحضور", rsvp_note:"يسعدنا انضمامكم إلينا — يرجى الرد قبل 20 سبتمبر 2026.",
-      f_name:"الاسم الكامل", f_name_ph:"اسمك", f_email:"البريد الإلكتروني", f_attend:"هل ستحضر؟",
-      f_yes:"يسعدني الحضور", f_no:"أعتذر عن الحضور", f_guests:"عدد الضيوف",
-      f_msg:"رسالة للعروسين (اختياري)", f_submit:"إرسال التأكيد",
-      thanks_title:"شكرًا لكم!", thanks_body:"تم استلام ردكم. لا نطيق الانتظار للاحتفال معكم.",
-      hashtag:"#جاك_وجاكلين_2026", cd_days:"يوم", cd_hours:"ساعة", cd_mins:"دقيقة", cd_secs:"ثانية"
-    }
-  };
-
-  var btnEn = document.getElementById('lang-en');
-  var btnAr = document.getElementById('lang-ar');
-  function applyLang(lang){
-    var dict = translations[lang];
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var key = el.getAttribute('data-i18n');
-      if (dict[key] !== undefined) el.innerHTML = dict[key];
-    });
-    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
-      var key = el.getAttribute('data-i18n-ph');
-      if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
-    });
-    document.documentElement.setAttribute('lang', lang);
-    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    btnEn.classList.toggle('active', lang === 'en');
-    btnAr.classList.toggle('active', lang === 'ar');
-  }
-  btnEn.addEventListener('click', function(){ applyLang('en'); });
-  btnAr.addEventListener('click', function(){ applyLang('ar'); });
-
-})();
-</script>
+<script src="script.js"></script>
 </body>
 </html>

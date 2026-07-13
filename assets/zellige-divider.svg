@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 50" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <linearGradient id="dg" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#C9923A" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#C9923A" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#E8B86D" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#C9923A" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#C9923A" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="starPat" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+      <!-- Eight-pointed star -->
+      <g transform="translate(25,25)" fill="none" stroke="#C9923A" stroke-width="0.8" opacity="0.55">
+        <polygon points="0,-18 5,-7 16,-7 8,1 11,13 0,7 -11,13 -8,1 -16,-7 -5,-7"/>
+        <circle cx="0" cy="0" r="4" fill="#C9923A" opacity="0.3"/>
+      </g>
+    </pattern>
+  </defs>
+  <!-- Pattern band -->
+  <rect x="0" y="10" width="600" height="30" fill="url(#starPat)"/>
+  <!-- Overlay gradient for fade effect -->
+  <rect x="0" y="10" width="600" height="30" fill="url(#dg)" opacity="0.6"/>
+  <!-- Center ornament -->
+  <g transform="translate(300,25)">
+    <!-- Diamond -->
+    <path d="M-18 0 L0 -10 L18 0 L0 10 Z" fill="none" stroke="#C9923A" stroke-width="1.5"/>
+    <path d="M-10 0 L0 -5.5 L10 0 L0 5.5 Z" fill="#C9923A" opacity="0.6"/>
+    <circle cx="0" cy="0" r="3" fill="#E8B86D"/>
+    <!-- Horizontal lines from diamond -->
+    <line x1="-100" y1="0" x2="-20" y2="0" stroke="url(#dg)" stroke-width="1.2"/>
+    <line x1="20" y1="0" x2="100" y2="0" stroke="url(#dg)" stroke-width="1.2"/>
+    <!-- Arrow points -->
+    <path d="M-45 0 L-52 -5 L-52 5 Z" fill="#C9923A" opacity="0.5"/>
+    <path d="M45 0 L52 -5 L52 5 Z" fill="#C9923A" opacity="0.5"/>
+  </g>
+</svg>
