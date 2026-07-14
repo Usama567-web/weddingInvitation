@@ -24,11 +24,11 @@
   /* ========================================================
      ENVELOPE INTRO
      ======================================================== */
-  var envScreen   = $('#envelope-screen');
-  var envWrap     = $('#envelope-wrap');
-  var envSeal     = $('#env-seal');
-  var envBody     = $('#env-body');
-  var siteNav     = $('#site-nav');
+  var envScreen = $('#envelope-screen');
+  var envWrap = $('#envelope-wrap');
+  var envSeal = $('#env-seal');
+  var envBody = $('#env-body');
+  var siteNav = $('#site-nav');
   var siteContent = $('#site-content');
 
   // Lock scroll until site revealed
@@ -40,10 +40,11 @@
   }
 
   function enterSite() {
-    // Zoom + fade out animation
+    // Smooth zoom + fade out — consistent pace, no sudden burst
     envWrap.classList.add('zoom-exit');
     envScreen.classList.add('zoom-exit');
 
+    // Wait for zoom-exit to finish (1.1s) before hiding
     setTimeout(function () {
       envScreen.classList.add('hide');
       document.body.style.overflow = '';
@@ -52,11 +53,11 @@
       burstJasmine('corners');
       // Start petal rain
       startPetals();
-    }, 700);
+    }, 900);
 
     setTimeout(function () {
       envScreen.style.display = 'none';
-    }, 1400);
+    }, 1600);
   }
 
   if (envSeal) envSeal.addEventListener('click', openEnvelope);
@@ -248,10 +249,10 @@
   /* ========================================================
      SCROLL PARALLAX — Hero + Heritage
      ======================================================== */
-  var scrollStories  = $('#scroll-stories');
-  var sceneHero      = $('#scene-hero');
-  var sceneHeritage  = $('#scene-heritage');
-  var mainContent    = $('#site-content');
+  var scrollStories = $('#scroll-stories');
+  var sceneHero = $('#scene-hero');
+  var sceneHeritage = $('#scene-heritage');
+  var mainContent = $('#site-content');
 
   var heritageVisible = false;
 
@@ -266,28 +267,52 @@
     if (totalScroll <= 0) return;
     var p = clamp(scrolled / totalScroll, 0, 1);
 
-    // ─── Hero opacity: fades from 1 to 0 in first 30% of scroll ───
-    var heroOp = clamp(1 - p / 0.30, 0, 1);
+    // ─── Hero: visible 0–0.25, fades out 0.18–0.30 ───
+    var heroOp = clamp(1 - (p - 0.18) / 0.12, 0, 1);
+    if (p <= 0.18) heroOp = 1;
     sceneHero.style.opacity = heroOp;
+    // Disable pointer events when hero is invisible
+    sceneHero.style.pointerEvents = heroOp < 0.01 ? 'none' : 'auto';
 
-    // ─── Heritage: rises from below, then fades out ───
-    // Rise: p 0 → 0.40  (100vh → 0)
-    var riseP = clamp(p / 0.40, 0, 1);
-    var herY = lerp(100, 0, easeOutCubic(riseP));
-    sceneHeritage.style.transform = 'translateY(' + herY + '%)';
+    // ─── Heritage: rises from below ───
+    // Phase 1 — Enter: p 0.22 → 0.38 (slides from 100% to 0%)
+    var enterStart = 0.22, enterEnd = 0.38;
+    var exitStart = 0.72, exitEnd = 1.0;
 
-    // Opacity: fade in 0.05–0.35, full 0.35–0.68, fade out 0.68–1.0
+    var herY;
     var herOp;
-    if (p < 0.05) {
+
+    if (p < enterStart) {
+      // Completely off-screen below
+      herY = 100;
       herOp = 0;
-    } else if (p < 0.35) {
-      herOp = clamp((p - 0.05) / 0.30, 0, 1);
-    } else if (p < 0.68) {
+    } else if (p < enterEnd) {
+      // Sliding up into view
+      var t = (p - enterStart) / (enterEnd - enterStart);
+      herY = lerp(100, 0, easeOutCubic(t));
+      herOp = clamp(t * 2.5, 0, 1); // fades in quickly
+    } else if (p < exitStart) {
+      // Fully visible
+      herY = 0;
       herOp = 1;
     } else {
-      herOp = clamp(1 - (p - 0.68) / 0.32, 0, 1);
+      // Fully visible all the way through — no manual fade-out.
+      // The sticky pin naturally releases at p=1 and #story slides
+      // up over it, so we don't need to fade it ourselves.
+      herY = 0;
+      herOp = 1;
     }
+    // } else {
+    //   // Fading out / sliding up
+    //   var t2 = (p - exitStart) / (exitEnd - exitStart);
+    //   herY   = lerp(0, -40, easeInCubic(t2));
+    //   herOp  = clamp(1 - t2 * 1.4, 0, 1);
+    // }
+
+    sceneHeritage.style.transform = 'translateY(' + herY + '%)';
     sceneHeritage.style.opacity = herOp;
+    // Keep heritage off GPU when invisible to avoid bleed-through
+    sceneHeritage.style.visibility = herOp < 0.01 ? 'hidden' : 'visible';
 
     // ─── Jasmine sync with heritage visibility ───
     var nowVisible = herOp > 0.5;
@@ -296,7 +321,7 @@
       retractJasmine(function () {
         // Jasmine gently float while on heritage (no burst needed)
       });
-    } else if (!nowVisible && heritageVisible && p > 0.68) {
+    } else if (!nowVisible && heritageVisible && p > exitStart) {
       heritageVisible = false;
       // Re-burst jasmine as heritage fades
       burstJasmine('corners');
@@ -304,6 +329,7 @@
   }
 
   function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInCubic(t) { return t * t * t; }
 
   // Throttled scroll handler using rAF
   var rafPending = false;
@@ -311,7 +337,7 @@
     if (!rafPending) {
       rafPending = true;
       requestAnimationFrame(function () {
-        updateParallax();
+        // updateParallax();
         updateProgress();
         updateNav();
         updateToTop();
@@ -357,6 +383,14 @@
      SECTION REVEAL — IntersectionObserver
      ======================================================== */
   var revealEls = $$('.reveal, .stagger');
+  // var revealObserver = new IntersectionObserver(function (entries) {
+  //   entries.forEach(function (entry) {
+  //     if (entry.isIntersecting) {
+  //       entry.target.classList.add('is-visible');
+  //       revealObserver.unobserve(entry.target);
+  //     }
+  //   });
+  // }, { threshold: .15 });
   var revealObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
@@ -364,7 +398,7 @@
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: .15 });
+  }, { threshold: 0, rootMargin: '0px 0px 300px 0px' });
 
   revealEls.forEach(function (el) { revealObserver.observe(el); });
 
@@ -466,8 +500,8 @@
      RSVP FORM
      ======================================================== */
   var attendBtns = $$('.attend-opt');
-  var rsvpForm   = $('#rsvp-form');
-  var thankyou   = $('#thankyou');
+  var rsvpForm = $('#rsvp-form');
+  var thankyou = $('#thankyou');
 
   attendBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -624,7 +658,7 @@
      INITIAL SETUP — run after full page load
      ======================================================== */
   window.addEventListener('load', function () {
-    updateParallax();
+    // updateParallax();
     updateProgress();
   });
 

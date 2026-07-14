@@ -26,739 +26,966 @@
   ============================================================================
 -->
 <html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{{COUPLE_NAMES}} — Wedding Invitation | زواج</title>
-  <meta name="description" content="You are cordially invited to the wedding of {{COUPLE_NAMES}} — a celebration rooted in Tunisian heritage and eternal love.">
+  <meta name="description"
+    content="You are cordially invited to the wedding of {{COUPLE_NAMES}} — a celebration rooted in Tunisian heritage and eternal love.">
 
   <!-- Fonts: Amiri (Arabic/Latin Calligraphic) + Cinzel (Classical Latin) + Scheherazade New + Noto Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600&family=Scheherazade+New:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600&family=Scheherazade+New:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- =============================== SCROLL PROGRESS =============================== -->
-<div id="progress" role="progressbar" aria-hidden="true"></div>
+  <!-- =============================== SCROLL PROGRESS =============================== -->
+  <div id="progress" role="progressbar" aria-hidden="true"></div>
 
-<!-- =============================== NAV =============================== -->
-<header class="nav" id="site-nav" role="navigation">
-  <div class="brand" data-i18n="brand">{{COUPLE_NAMES}}</div>
-  <nav class="links">
-    <a href="#story"   data-i18n="nav_story">Our Story</a>
-    <a href="#details" data-i18n="nav_details">Details</a>
-    <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
-    <a href="#rsvp"    data-i18n="nav_rsvp">RSVP</a>
-  </nav>
-  <div class="lang-toggle" role="group" aria-label="Language selector">
-    <button id="lang-en" class="active" type="button" aria-pressed="true">EN</button>
-    <button id="lang-ar" type="button" aria-pressed="false">عر</button>
-  </div>
-</header>
-
-<!-- =============================== JASMINE LAYER =============================== -->
-<!-- JS populates this with individual jasmine flower elements -->
-<div id="jasmine-layer" aria-hidden="true"></div>
-
-<!-- =============================== ENVELOPE INTRO =============================== -->
-<div id="envelope-screen" role="dialog" aria-label="Wedding invitation envelope">
-
-  <div class="env-tagline" data-i18n="hero_eyebrow">Together with their families</div>
-
-  <!-- The envelope widget -->
-  <div class="envelope-wrap" id="envelope-wrap" role="button" aria-label="Click to open the invitation" tabindex="0">
-
-    <!-- Envelope SVG (Tunisian geometric styled) -->
-    <svg class="env-svg-body" viewBox="0 0 400 267" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="envBG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#EDD9B4"/>
-          <stop offset="100%" stop-color="#DFC9A0"/>
-        </linearGradient>
-        <linearGradient id="flapBG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#D9C490"/>
-          <stop offset="100%" stop-color="#C9AA70"/>
-        </linearGradient>
-        <pattern id="envTile" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
-          <!-- Tiny eight-pointed star tile on envelope -->
-          <g transform="translate(15,15)" fill="none" stroke="rgba(201,146,58,.22)" stroke-width=".7">
-            <polygon points="0,-9 2.5,-3.5 8,-3.5 4,0.5 5.5,6 0,3 -5.5,6 -4,0.5 -8,-3.5 -2.5,-3.5"/>
-          </g>
-        </pattern>
-      </defs>
-
-      <!-- Envelope base -->
-      <rect x="1" y="1" width="398" height="265" rx="3" fill="url(#envBG)" stroke="#B8935A" stroke-width="1.5"/>
-
-      <!-- Zellige tile pattern overlay -->
-      <rect x="1" y="1" width="398" height="265" rx="3" fill="url(#envTile)" opacity="1"/>
-
-      <!-- Gold border frame (inner) -->
-      <rect x="8" y="8" width="384" height="251" rx="2" fill="none" stroke="#C9923A" stroke-width="1" opacity=".7"/>
-      <rect x="14" y="14" width="372" height="239" rx="2" fill="none" stroke="#C9923A" stroke-width=".5" opacity=".4"/>
-
-      <!-- Corner ornaments -->
-      <g fill="#C9923A" opacity=".65">
-        <!-- TL -->
-        <path d="M14 14 L38 14 L38 18 L18 18 L18 38 L14 38 Z"/>
-        <path d="M14 14 L26 26" fill="none" stroke="#C9923A" stroke-width="1"/>
-        <!-- TR -->
-        <path d="M386 14 L362 14 L362 18 L382 18 L382 38 L386 38 Z"/>
-        <path d="M386 14 L374 26" fill="none" stroke="#C9923A" stroke-width="1"/>
-        <!-- BL -->
-        <path d="M14 253 L38 253 L38 249 L18 249 L18 229 L14 229 Z"/>
-        <path d="M14 253 L26 241" fill="none" stroke="#C9923A" stroke-width="1"/>
-        <!-- BR -->
-        <path d="M386 253 L362 253 L362 249 L382 249 L382 229 L386 229 Z"/>
-        <path d="M386 253 L374 241" fill="none" stroke="#C9923A" stroke-width="1"/>
-      </g>
-
-      <!-- Bottom V-fold lines -->
-      <path d="M2 265 L200 145 L398 265" fill="none" stroke="#B8935A" stroke-width="1.2" opacity=".6"/>
-
-      <!-- Flap (folds down) -->
-      <g class="env-flap-el" id="env-flap">
-        <path d="M2 2 L200 122 L398 2 Z" fill="url(#flapBG)" stroke="#B8935A" stroke-width="1.2"/>
-        <!-- Flap inner line -->
-        <path d="M18 10 L200 110 L382 10" fill="none" stroke="#C9923A" stroke-width=".6" opacity=".4"/>
-        <!-- Flap center arabesque -->
-        <path d="M160 55 Q200 30 240 55 Q260 70 240 85 Q200 105 160 85 Q140 70 160 55 Z"
-              fill="none" stroke="#C9923A" stroke-width=".8" opacity=".4"/>
-      </g>
-
-    </svg>
-
-    <!-- Rising invitation card (HTML overlay, shown after flap opens) -->
-    <div class="card-rise">
-      <svg width="28" viewBox="0 0 24 24" fill="none" stroke="#C9923A" stroke-width="1" aria-hidden="true">
-        <path d="M12 21s-8-5.2-8-11.3C4 5.9 7 3 10 4.4 11 5 12 6.4 12 6.4S13 5 14 4.4C17 3 20 5.9 20 9.7 20 15.8 12 21 12 21Z"/>
-      </svg>
-      <div class="mini-names">{{COUPLE_NAMES}}</div>
-      <div class="mini-line"></div>
-      <div class="mini-date">{{WEDDING_DATE}} · {{LOCATION}}</div>
+  <!-- =============================== NAV =============================== -->
+  <header class="nav" id="site-nav" role="navigation">
+    <div class="brand" data-i18n="brand">{{COUPLE_NAMES}}</div>
+    <nav class="links">
+      <a href="#story" data-i18n="nav_story">Our Story</a>
+      <a href="#details" data-i18n="nav_details">Details</a>
+      <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#rsvp" data-i18n="nav_rsvp">RSVP</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language selector">
+      <button id="lang-en" class="active" type="button" aria-pressed="true">EN</button>
+      <button id="lang-ar" type="button" aria-pressed="false">عر</button>
     </div>
+  </header>
 
-    <!-- Wax seal (centered over flap fold) -->
-    <div class="env-seal" id="env-seal" aria-hidden="true">
-      <svg viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg">
+  <!-- =============================== JASMINE LAYER =============================== -->
+  <!-- JS populates this with individual jasmine flower elements -->
+  <div id="jasmine-layer" aria-hidden="true"></div>
+
+  <!-- =============================== ENVELOPE INTRO =============================== -->
+  <div id="envelope-screen" role="dialog" aria-label="Wedding invitation envelope">
+
+    <div class="env-tagline" data-i18n="hero_eyebrow">Together with their families</div>
+
+    <!-- The envelope widget -->
+    <div class="envelope-wrap" id="envelope-wrap" role="button" aria-label="Click to open the invitation" tabindex="0">
+
+      <!-- Envelope SVG (Tunisian geometric styled) -->
+      <svg class="env-svg-body" viewBox="0 0 400 267" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <radialGradient id="sealG" cx="38%" cy="32%" r="65%">
-            <stop offset="0%" stop-color="#A8432A"/>
-            <stop offset="100%" stop-color="#6E2012"/>
-          </radialGradient>
+          <linearGradient id="envBG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EDD9B4" />
+            <stop offset="100%" stop-color="#DFC9A0" />
+          </linearGradient>
+          <linearGradient id="flapBG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D9C490" />
+            <stop offset="100%" stop-color="#C9AA70" />
+          </linearGradient>
+          <pattern id="envTile" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+            <!-- Tiny eight-pointed star tile on envelope -->
+            <g transform="translate(15,15)" fill="none" stroke="rgba(201,146,58,.22)" stroke-width=".7">
+              <polygon points="0,-9 2.5,-3.5 8,-3.5 4,0.5 5.5,6 0,3 -5.5,6 -4,0.5 -8,-3.5 -2.5,-3.5" />
+            </g>
+          </pattern>
         </defs>
-        <!-- Sunburst ring -->
-        <g fill="#8B2E1A" opacity=".6">
-          <polygon points="38,2 40,14 38,4" transform="rotate(0 38 38)"/>
-          <polygon points="38,2 40,14 38,4" transform="rotate(30 38 38)"/>
-          <polygon points="38,2 40,14 38,4" transform="rotate(60 38 38)"/>
-          <polygon points="38,2 40,14 38,4" transform="rotate(90 38 38)"/>
-          <polygon points="38,2 40,14 38,4" transform="rotate(120 38 38)"/>
-          <polygon points="38,2 40,14 38,4" transform="rotate(150 38 38)"/>
-          <polygon points="38,2 40,14 38,4" transform="rotate(180 38 38)"/>
-          <polygon points="38,2 40,14 38,4" transform="rotate(210 38 38)"/>
-          <polygon points="38,2 40,14 38,4" transform="rotate(240 38 38)"/>
-          <polygon points="38,2 40,14 38,4" transform="rotate(270 38 38)"/>
-          <polygon points="38,2 40,14 38,4" transform="rotate(300 38 38)"/>
-          <polygon points="38,2 40,14 38,4" transform="rotate(330 38 38)"/>
+
+        <!-- Envelope base -->
+        <rect x="1" y="1" width="398" height="265" rx="3" fill="url(#envBG)" stroke="#B8935A" stroke-width="1.5" />
+
+        <!-- Zellige tile pattern overlay -->
+        <rect x="1" y="1" width="398" height="265" rx="3" fill="url(#envTile)" opacity="1" />
+
+        <!-- Gold border frame (inner) -->
+        <rect x="8" y="8" width="384" height="251" rx="2" fill="none" stroke="#C9923A" stroke-width="1" opacity=".7" />
+        <rect x="14" y="14" width="372" height="239" rx="2" fill="none" stroke="#C9923A" stroke-width=".5"
+          opacity=".4" />
+
+        <!-- Corner ornaments -->
+        <g fill="#C9923A" opacity=".65">
+          <!-- TL -->
+          <path d="M14 14 L38 14 L38 18 L18 18 L18 38 L14 38 Z" />
+          <path d="M14 14 L26 26" fill="none" stroke="#C9923A" stroke-width="1" />
+          <!-- TR -->
+          <path d="M386 14 L362 14 L362 18 L382 18 L382 38 L386 38 Z" />
+          <path d="M386 14 L374 26" fill="none" stroke="#C9923A" stroke-width="1" />
+          <!-- BL -->
+          <path d="M14 253 L38 253 L38 249 L18 249 L18 229 L14 229 Z" />
+          <path d="M14 253 L26 241" fill="none" stroke="#C9923A" stroke-width="1" />
+          <!-- BR -->
+          <path d="M386 253 L362 253 L362 249 L382 249 L382 229 L386 229 Z" />
+          <path d="M386 253 L374 241" fill="none" stroke="#C9923A" stroke-width="1" />
         </g>
-        <!-- Main seal disc -->
-        <circle cx="38" cy="38" r="30" fill="url(#sealG)"/>
-        <circle cx="38" cy="38" r="30" fill="none" stroke="#5E1E0E" stroke-width="1.5"/>
-        <circle cx="38" cy="38" r="25" fill="none" stroke="rgba(232,184,109,.35)" stroke-width=".8"/>
-        <!-- Arabic calligraphy: ز (Zawaj = Wedding/Union) -->
-        <text x="38" y="48" text-anchor="middle"
-              font-family="Amiri, serif" font-size="30" fill="#F5EDD6"
-              letter-spacing="2">زواج</text>
+
+        <!-- Bottom V-fold lines -->
+        <path d="M2 265 L200 145 L398 265" fill="none" stroke="#B8935A" stroke-width="1.2" opacity=".6" />
+
+        <!-- Flap (folds down) -->
+        <g class="env-flap-el" id="env-flap">
+          <path d="M2 2 L200 122 L398 2 Z" fill="url(#flapBG)" stroke="#B8935A" stroke-width="1.2" />
+          <!-- Flap inner line -->
+          <path d="M18 10 L200 110 L382 10" fill="none" stroke="#C9923A" stroke-width=".6" opacity=".4" />
+          <!-- Flap center arabesque -->
+          <path d="M160 55 Q200 30 240 55 Q260 70 240 85 Q200 105 160 85 Q140 70 160 55 Z" fill="none" stroke="#C9923A"
+            stroke-width=".8" opacity=".4" />
+        </g>
+
       </svg>
-    </div>
 
-    <div class="env-hint" id="env-hint">Tap to open · انقر للفتح</div>
-  </div><!-- /.envelope-wrap -->
-</div><!-- /#envelope-screen -->
+      <!-- Rising invitation card (HTML overlay, shown after flap opens) -->
+      <div class="card-rise">
+        <svg width="28" viewBox="0 0 24 24" fill="none" stroke="#C9923A" stroke-width="1" aria-hidden="true">
+          <path
+            d="M12 21s-8-5.2-8-11.3C4 5.9 7 3 10 4.4 11 5 12 6.4 12 6.4S13 5 14 4.4C17 3 20 5.9 20 9.7 20 15.8 12 21 12 21Z" />
+        </svg>
+        <div class="mini-names">{{COUPLE_NAMES}}</div>
+        <div class="mini-line"></div>
+        <div class="mini-date">{{WEDDING_DATE}} · {{LOCATION}}</div>
+      </div>
 
-<!-- =============================== SCROLL STORIES (Pin Container) =============================== -->
-<div id="scroll-stories">
-  <div id="scroll-pin">
+      <!-- Wax seal (centered over flap fold) -->
+      <div class="env-seal" id="env-seal" aria-hidden="true">
+        <svg viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="sealG" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#A8432A" />
+              <stop offset="100%" stop-color="#6E2012" />
+            </radialGradient>
+          </defs>
+          <!-- Sunburst ring -->
+          <g fill="#8B2E1A" opacity=".6">
+            <polygon points="38,2 40,14 38,4" transform="rotate(0 38 38)" />
+            <polygon points="38,2 40,14 38,4" transform="rotate(30 38 38)" />
+            <polygon points="38,2 40,14 38,4" transform="rotate(60 38 38)" />
+            <polygon points="38,2 40,14 38,4" transform="rotate(90 38 38)" />
+            <polygon points="38,2 40,14 38,4" transform="rotate(120 38 38)" />
+            <polygon points="38,2 40,14 38,4" transform="rotate(150 38 38)" />
+            <polygon points="38,2 40,14 38,4" transform="rotate(180 38 38)" />
+            <polygon points="38,2 40,14 38,4" transform="rotate(210 38 38)" />
+            <polygon points="38,2 40,14 38,4" transform="rotate(240 38 38)" />
+            <polygon points="38,2 40,14 38,4" transform="rotate(270 38 38)" />
+            <polygon points="38,2 40,14 38,4" transform="rotate(300 38 38)" />
+            <polygon points="38,2 40,14 38,4" transform="rotate(330 38 38)" />
+          </g>
+          <!-- Main seal disc -->
+          <circle cx="38" cy="38" r="30" fill="url(#sealG)" />
+          <circle cx="38" cy="38" r="30" fill="none" stroke="#5E1E0E" stroke-width="1.5" />
+          <circle cx="38" cy="38" r="25" fill="none" stroke="rgba(232,184,109,.35)" stroke-width=".8" />
+          <!-- Arabic calligraphy: ز (Zawaj = Wedding/Union) -->
+          <text x="38" y="48" text-anchor="middle" font-family="Amiri, serif" font-size="30" fill="#F5EDD6"
+            letter-spacing="2">زواج</text>
+        </svg>
+      </div>
 
-    <!-- ─── SCENE 1: HERO ─── -->
-    <div class="scene" id="scene-hero">
-      <div class="bg-pattern" aria-hidden="true"></div>
+      <div class="env-hint" id="env-hint">Tap to open · انقر للفتح</div>
+    </div><!-- /.envelope-wrap -->
+  </div><!-- /#envelope-screen -->
 
-      <!-- Corner ornaments -->
-      <img class="hero-corner tl" src="assets/corner-motif.svg" alt="" aria-hidden="true">
-      <img class="hero-corner tr" src="assets/corner-motif.svg" alt="" aria-hidden="true">
-      <img class="hero-corner bl" src="assets/corner-motif.svg" alt="" aria-hidden="true">
-      <img class="hero-corner br" src="assets/corner-motif.svg" alt="" aria-hidden="true">
+  <!-- =============================== SCROLL STORIES (Pin Container) =============================== -->
+  <div id="scroll-stories">
+    <div id="scroll-pin">
 
-      <div class="hero-inner center">
-        <!-- Eyebrow -->
-        <div class="eyebrow hero-eyebrow" data-i18n="hero_eyebrow">Together with their families</div>
+      <!-- ─── SCENE 1: HERO ─── -->
+      <div class="scene" id="scene-hero">
+        <div class="bg-pattern" aria-hidden="true"></div>
 
-        <!-- Zellige ornament line -->
-        <img class="zellige-line" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
+        <!-- Corner ornaments -->
+        <img class="hero-corner tl" src="assets/corner-motif.svg" alt="" aria-hidden="true">
+        <img class="hero-corner tr" src="assets/corner-motif.svg" alt="" aria-hidden="true">
+        <img class="hero-corner bl" src="assets/corner-motif.svg" alt="" aria-hidden="true">
+        <img class="hero-corner br" src="assets/corner-motif.svg" alt="" aria-hidden="true">
 
-        <!-- Couple Names — {{COUPLE_NAMES}} -->
-        <h1 class="hero-names" aria-label="{{COUPLE_NAMES}}">
-          <span class="n1" data-i18n="groom">{{GROOM_NAME}}</span>
-          <span class="amp">&</span>
-          <span class="n2" data-i18n="bride">{{BRIDE_NAME}}</span>
-        </h1>
+        <div class="hero-inner center">
+          <!-- Eyebrow -->
+          <div class="eyebrow hero-eyebrow" data-i18n="hero_eyebrow">Together with their families</div>
 
-        <!-- Wedding Date / Location — {{WEDDING_DATE}} {{LOCATION}} -->
-        <div class="hero-date" data-i18n="hero_date">
-          {{WEDDING_DAY}}, <b>{{WEDDING_DATE}}</b> · {{LOCATION}}
-        </div>
+          <!-- Zellige ornament line -->
+          <img class="zellige-line" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
 
-        <!-- Arabic blessing -->
-        <div class="arabic-blessing" data-i18n="hero_blessing" aria-label="In the name of Allah and blessings">
-          بسم الله والبركات
-        </div>
+          <!-- Couple Names — {{COUPLE_NAMES}} -->
+          <h1 class="hero-names" aria-label="{{COUPLE_NAMES}}">
+            <span class="n1" data-i18n="groom">{{GROOM_NAME}}</span>
+            <span class="amp">&</span>
+            <span class="n2" data-i18n="bride">{{BRIDE_NAME}}</span>
+          </h1>
 
-        <!-- Scroll cue -->
-        <div class="scroll-cue">
-          <span data-i18n="scroll_cue">Scroll</span>
-          <span class="stick" aria-hidden="true"></span>
-        </div>
-      </div><!-- /.hero-inner -->
-    </div><!-- /#scene-hero -->
+          <!-- Wedding Date / Location — {{WEDDING_DATE}} {{LOCATION}} -->
+          <div class="hero-date" data-i18n="hero_date">
+            {{WEDDING_DAY}}, <b>{{WEDDING_DATE}}</b> · {{LOCATION}}
+          </div>
 
-    <!-- ─── SCENE 2: TUNISIAN HERITAGE ─── -->
-    <div class="scene" id="scene-heritage" aria-hidden="true">
-      <!-- Sidi Bou Said architecture silhouette background -->
-      <img id="heritage-bg-img" src="assets/heritage-bg.svg" alt="Tunisian architecture silhouette">
+          <!-- Arabic blessing -->
+          <div class="arabic-blessing" data-i18n="hero_blessing" aria-label="In the name of Allah and blessings">
+            بسم الله والبركات
+          </div>
 
-      <!-- Twinkling stars layer (populated by JS) -->
-      <div id="heritage-stars"></div>
+          <!-- Scroll cue -->
+          <div class="scroll-cue">
+            <span data-i18n="scroll_cue">Scroll</span>
+            <span class="stick" aria-hidden="true"></span>
+          </div>
+        </div><!-- /.hero-inner -->
+      </div><!-- /#scene-hero -->
 
-      <!-- Heritage content overlay -->
-      <div id="heritage-content">
-        <div class="heritage-eyebrow" data-i18n="heritage_eyebrow">Tunisian Heritage</div>
-        <div class="heritage-title" data-i18n="heritage_title">A Love Rooted in Tradition</div>
-        <div class="heritage-arabic" data-i18n="heritage_arabic">حُبٌّ يعانق الأصالة</div>
+      <!-- ─── SCENE 2: TUNISIAN HERITAGE ─── -->
+      <div class="scene" id="scene-heritage" aria-hidden="true">
+        <!-- Sidi Bou Said architecture silhouette background -->
+        <img id="heritage-bg-img" src="assets/heritage-bg.svg" alt="Tunisian architecture silhouette">
 
-        <!-- ═══════════════════════════════════════════
-             ANIMATED COUPLE SVG
-             Groom (left): Traditional Jebba & Chechia
-             Bride (right): Keswa el Kbira & Tajj
-             Both facing each other, hands joined
+        <!-- Twinkling stars layer (populated by JS) -->
+        <div id="heritage-stars"></div>
+
+        <!-- Heritage content overlay -->
+        <div id="heritage-content">
+          <div class="heritage-text-block">
+            <div class="heritage-eyebrow" data-i18n="heritage_eyebrow">Tunisian Heritage</div>
+            <div class="heritage-title" data-i18n="heritage_title">A Love Rooted in Tradition</div>
+            <div class="heritage-arabic" data-i18n="heritage_arabic">حُبٌّ يعانق الأصالة</div>
+          </div>
+
+          <!-- ═══════════════════════════════════════════
+             ANIMATED COUPLE ILLUSTRATION
+             Groom (left): Jebba & Chechia
+             Bride (right): Keswa el Kbira & Tajj crown
              ═══════════════════════════════════════════ -->
-        <div id="couple-svg-wrap">
-          <svg viewBox="0 0 600 580" xmlns="http://www.w3.org/2000/svg" aria-label="Couple in traditional Tunisian wedding dress">
-            <defs>
-              <linearGradient id="jebbaG" x1="0" y1="0" x2="0.3" y2="1">
-                <stop offset="0%" stop-color="#2E6CB8"/>
-                <stop offset="100%" stop-color="#163A6E"/>
-              </linearGradient>
-              <linearGradient id="keswaG" x1="0" y1="0" x2="0.3" y2="1">
-                <stop offset="0%" stop-color="#9A2E18"/>
-                <stop offset="100%" stop-color="#6A1E0C"/>
-              </linearGradient>
-              <linearGradient id="skinG" cx="45%" cy="35%" r="60%">
-                <stop offset="0%" stop-color="#E8C090"/>
-                <stop offset="100%" stop-color="#C89868"/>
-              </linearGradient>
-              <radialGradient id="skinRG" cx="45%" cy="35%" r="60%">
-                <stop offset="0%" stop-color="#EABC88"/>
-                <stop offset="100%" stop-color="#C8925A"/>
-              </radialGradient>
-              <radialGradient id="goldRG" cx="40%" cy="30%" r="65%">
-                <stop offset="0%" stop-color="#F0C870"/>
-                <stop offset="100%" stop-color="#C9923A"/>
-              </radialGradient>
-              <filter id="softShadow">
-                <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="rgba(0,0,0,.5)"/>
-              </filter>
-              <filter id="glow2">
-                <feGaussianBlur stdDeviation="3" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
+          <div id="couple-svg-wrap">
+            <svg viewBox="0 0 520 600" xmlns="http://www.w3.org/2000/svg"
+              aria-label="Bride and groom in traditional Tunisian wedding attire">
+              <defs>
+                <!-- Groom robe gradient: deep cobalt blue -->
+                <linearGradient id="jG" x1="0" y1="0" x2=".2" y2="1">
+                  <stop offset="0%" stop-color="#3370C0" />
+                  <stop offset="60%" stop-color="#1C4E9A" />
+                  <stop offset="100%" stop-color="#0F2F6A" />
+                </linearGradient>
+                <!-- Bride robe gradient: deep crimson -->
+                <linearGradient id="kG" x1="0" y1="0" x2=".2" y2="1">
+                  <stop offset="0%" stop-color="#A83222" />
+                  <stop offset="60%" stop-color="#7A1E10" />
+                  <stop offset="100%" stop-color="#541208" />
+                </linearGradient>
+                <!-- Skin tone -->
+                <radialGradient id="sRG" cx="42%" cy="32%" r="62%">
+                  <stop offset="0%" stop-color="#F0C898" />
+                  <stop offset="100%" stop-color="#C8905A" />
+                </radialGradient>
+                <!-- Skin shadow -->
+                <radialGradient id="sSh" cx="60%" cy="60%" r="50%">
+                  <stop offset="0%" stop-color="#B07840" stop-opacity=".35" />
+                  <stop offset="100%" stop-color="transparent" />
+                </radialGradient>
+                <!-- Gold shimmer -->
+                <linearGradient id="gLD" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F5D98A" />
+                  <stop offset="50%" stop-color="#C9923A" />
+                  <stop offset="100%" stop-color="#E8B46C" />
+                </linearGradient>
+                <!-- Hair gradient -->
+                <radialGradient id="hRG" cx="50%" cy="25%" r="60%">
+                  <stop offset="0%" stop-color="#3A2818" />
+                  <stop offset="100%" stop-color="#1E140A" />
+                </radialGradient>
+                <!-- Veil gradient -->
+                <linearGradient id="vG" x1="0" y1="0" x2=".3" y2="1">
+                  <stop offset="0%" stop-color="rgba(250,242,220,.62)" />
+                  <stop offset="100%" stop-color="rgba(245,235,210,.08)" />
+                </linearGradient>
+                <!-- Floor gradient -->
+                <linearGradient id="flG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(201,146,58,.12)" />
+                  <stop offset="100%" stop-color="transparent" />
+                </linearGradient>
+                <!-- Filters -->
+                <filter id="fig-shadow" x="-10%" y="-5%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="rgba(0,0,0,.55)" />
+                </filter>
+                <filter id="glow-f">
+                  <feGaussianBlur stdDeviation="4" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="face-soft">
+                  <feGaussianBlur stdDeviation="0.4" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
 
-            <!-- Background halo glow behind couple -->
-            <ellipse cx="300" cy="320" rx="220" ry="260" fill="rgba(201,146,58,.06)"/>
-            <ellipse cx="300" cy="320" rx="180" ry="210" fill="rgba(201,146,58,.04)"/>
+              <!-- ── Ambient glow halo ── -->
+              <ellipse cx="260" cy="340" rx="200" ry="230" fill="rgba(201,146,58,.07)" />
+              <ellipse cx="260" cy="340" rx="140" ry="170" fill="rgba(201,146,58,.04)" />
 
-            <!-- Decorative arch above couple -->
-            <path d="M60 200 Q300 -60 540 200" fill="none" stroke="#C9923A" stroke-width="1.5" opacity=".35" stroke-dasharray="6,8"/>
-            <path d="M100 210 Q300 -20 500 210" fill="none" stroke="#C9923A" stroke-width=".8" opacity=".2" stroke-dasharray="4,12"/>
+              <!-- ── Arch / frame behind couple ── -->
+              <path d="M40 260 Q260 20 480 260" fill="none" stroke="#C9923A" stroke-width="1.4" opacity=".3"
+                stroke-dasharray="5,9" />
+              <path d="M70 265 Q260 50 450 265" fill="none" stroke="#E8B86D" stroke-width=".6" opacity=".18"
+                stroke-dasharray="3,14" />
 
-            <!-- Stars / sparkles top -->
-            <g fill="#E8B86D" opacity=".7">
-              <polygon points="120,60 123,70 133,70 125,76 128,86 120,80 112,86 115,76 107,70 117,70" transform="scale(.6) translate(-70,-20)"/>
-              <polygon points="440,60 443,70 453,70 445,76 448,86 440,80 432,86 435,76 427,70 437,70" transform="scale(.55) translate(250,-30)"/>
-              <polygon points="300,30 302,38 310,38 304,43 306,51 300,47 294,51 296,43 290,38 298,38" transform="scale(.5) translate(180,-10)"/>
-            </g>
-
-            <!-- ═══ GROOM (centered at x=155) ═══ -->
-            <g id="groom" filter="url(#softShadow)">
-              <!-- Chechia (traditional red conical hat) -->
-              <ellipse cx="155" cy="92" rx="32" ry="14" fill="#7A1E0A" opacity=".9"/>
-              <path d="M123 99 Q155 75 187 99" fill="#8B2E1A"/>
-              <ellipse cx="155" cy="82" rx="30" ry="22" fill="#A03020"/>
-              <!-- Hat band -->
-              <rect x="123" y="97" width="64" height="9" rx="4" fill="#6E1C0A"/>
-              <!-- Gold tassel hanging right -->
-              <line x1="187" y1="90" x2="208" y2="72" stroke="#C9923A" stroke-width="2.2" opacity=".8"/>
-              <circle cx="210" cy="70" r="5" fill="url(#goldRG)" opacity=".9"/>
-              <line x1="210" y1="75" x2="210" y2="88" stroke="#E8B86D" stroke-width="1.2" opacity=".7"/>
-
-              <!-- Head (slightly turned right/toward bride) -->
-              <ellipse cx="160" cy="132" rx="30" ry="34" fill="url(#skinRG)"/>
-              <!-- Ear (left side) -->
-              <ellipse cx="131" cy="135" rx="9" ry="11" fill="#D4A070"/>
-              <!-- Eyebrow -->
-              <path d="M150 118 Q162 114 172 117" fill="none" stroke="#4A3020" stroke-width="2" stroke-linecap="round"/>
-              <!-- Eye (open, almond shaped) -->
-              <ellipse cx="163" cy="124" rx="8" ry="5.5" fill="#1E1A14"/>
-              <ellipse cx="163" cy="124" rx="5" ry="3.5" fill="#2E2420"/>
-              <circle cx="165" cy="122" r="1.5" fill="rgba(255,255,255,.45)"/>
-              <!-- Nose -->
-              <path d="M158 134 Q163 140 168 135" fill="none" stroke="#B08050" stroke-width="1.8" stroke-linecap="round"/>
-              <!-- Smile -->
-              <path d="M152 148 Q162 156 172 149" fill="none" stroke="#B08050" stroke-width="2" stroke-linecap="round"/>
-              <!-- Beard (subtle) -->
-              <path d="M135 154 Q155 170 175 155" fill="#3A2815" opacity=".4"/>
-
-              <!-- Neck -->
-              <rect x="147" y="163" width="20" height="20" rx="4" fill="#D4A070"/>
-
-              <!-- Jebba main body (long traditional robe) -->
-              <path d="M105 182 Q155 172 205 182 L220 560 Q155 575 90 560 Z" fill="url(#jebbaG)"/>
-              <!-- Gold collar embroidery -->
-              <path d="M105 182 Q155 172 205 182 L200 208 Q155 198 110 208 Z" fill="#C9923A"/>
-              <!-- Center embroidery line -->
-              <line x1="155" y1="200" x2="155" y2="540" stroke="#E8B86D" stroke-width="2.5" class="embroidery" opacity=".5"/>
-              <line x1="143" y1="200" x2="143" y2="540" stroke="#C9923A" stroke-width="1" class="embroidery" opacity=".3"/>
-              <line x1="167" y1="200" x2="167" y2="540" stroke="#C9923A" stroke-width="1" class="embroidery" opacity=".3"/>
-              <!-- Cross stitch embroidery bands -->
-              <path d="M110 280 Q155 272 200 280" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery" opacity=".4"/>
-              <path d="M108 286 Q155 278 202 286" fill="none" stroke="#C9923A" stroke-width=".8" opacity=".3"/>
-              <path d="M110 420 Q155 412 200 420" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery" opacity=".4"/>
-              <!-- Diamond embroidery motif center chest -->
-              <path d="M145 240 L155 220 L165 240 L155 260 Z" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery" opacity=".5"/>
-              <circle cx="155" cy="240" r="4" fill="#E8B86D" opacity=".4"/>
-
-              <!-- Left arm (down, sleeve) -->
-              <path d="M105 210 L78 380" stroke="#1E4E8C" stroke-width="28" stroke-linecap="round"/>
-              <!-- Left hand -->
-              <ellipse cx="75" cy="394" rx="18" ry="14" fill="url(#skinRG)"/>
-
-              <!-- Right arm (extended toward bride) -->
-              <path d="M205 210 Q270 255 315 300" stroke="#1E4E8C" stroke-width="26" stroke-linecap="round" fill="none"/>
-              <!-- Right hand -->
-              <ellipse cx="320" cy="308" rx="19" ry="14" fill="url(#skinRG)"/>
-            </g>
-
-            <!-- ═══ BRIDE (centered at x=445) ═══ -->
-            <g id="bride" filter="url(#softShadow)">
-              <!-- Tajj (traditional bridal headdress / crown) -->
-              <path d="M410 72 Q445 48 480 72 L478 95 Q445 82 412 95 Z" fill="#C9923A"/>
-              <!-- Crown gems -->
-              <ellipse cx="420" cy="78" rx="6" ry="5" fill="#E8B86D" opacity=".9"/>
-              <ellipse cx="445" cy="66" rx="7" ry="6" fill="#E8B86D" opacity=".95"/>
-              <ellipse cx="470" cy="78" rx="6" ry="5" fill="#E8B86D" opacity=".9"/>
-              <circle cx="420" cy="78" r="2" fill="#fff" opacity=".6"/>
-              <circle cx="445" cy="66" r="2.5" fill="#fff" opacity=".6"/>
-              <circle cx="470" cy="78" r="2" fill="#fff" opacity=".6"/>
-              <!-- Crown upright points -->
-              <path d="M420 72 L418 54 L426 64 Z" fill="#C9923A" opacity=".8"/>
-              <path d="M445 65 L443 46 L451 56 Z" fill="#C9923A" opacity=".85"/>
-              <path d="M470 72 L468 54 L476 64 Z" fill="#C9923A" opacity=".8"/>
-
-              <!-- Veil (flowing, animated) -->
-              <path class="bride-veil" d="M408 92 L378 230 Q445 215 515 230 L485 92" fill="rgba(245,237,214,.45)"/>
-              <path class="bride-veil" d="M408 92 L382 240 Q445 225 510 240 L485 92"
-                    fill="none" stroke="rgba(201,146,58,.18)" stroke-width="1"/>
-
-              <!-- Head (slightly turned left/toward groom) -->
-              <ellipse cx="440" cy="132" rx="30" ry="34" fill="url(#skinRG)"/>
-              <!-- Ear (right side) -->
-              <ellipse cx="469" cy="135" rx="9" ry="11" fill="#D4A070"/>
-              <!-- Eyebrow (arched) -->
-              <path d="M428 117 Q438 112 450 116" fill="none" stroke="#4A3020" stroke-width="2" stroke-linecap="round"/>
-              <!-- Eye with kohl -->
-              <ellipse cx="437" cy="124" rx="8" ry="5.5" fill="#1E1A14"/>
-              <ellipse cx="437" cy="124" rx="5" ry="3.5" fill="#2E2420"/>
-              <circle cx="435" cy="122" r="1.5" fill="rgba(255,255,255,.45)"/>
-              <!-- Kohl line -->
-              <path d="M427 123 Q437 120 448 123" fill="none" stroke="#1E1A14" stroke-width="1.3" opacity=".55"/>
-              <!-- Nose -->
-              <path d="M432 134 Q437 140 442 135" fill="none" stroke="#B08050" stroke-width="1.8" stroke-linecap="round"/>
-              <!-- Smile (joyful) -->
-              <path d="M428 149 Q438 158 448 150" fill="none" stroke="#B08050" stroke-width="2" stroke-linecap="round"/>
-              <!-- Cheek blush (subtle) -->
-              <ellipse cx="424" cy="140" rx="9" ry="5" fill="#E09878" opacity=".2"/>
-
-              <!-- Neck -->
-              <rect x="432" y="163" width="20" height="20" rx="4" fill="#D4A070"/>
-              <!-- Necklace -->
-              <path d="M428 170 Q445 182 462 170" fill="none" stroke="#C9923A" stroke-width="2.2"/>
-              <circle cx="445" cy="184" r="6" fill="url(#goldRG)"/>
-              <circle cx="431" cy="174" r="3" fill="#E8B86D"/>
-              <circle cx="459" cy="174" r="3" fill="#E8B86D"/>
-
-              <!-- Keswa el Kbira main body -->
-              <path d="M395 182 Q445 170 495 182 L512 560 Q445 578 378 560 Z" fill="url(#keswaG)"/>
-              <!-- Keswa gold brocade chest panel -->
-              <path d="M395 182 Q445 170 495 182 L490 330 Q445 342 400 330 Z" fill="#C9923A" opacity=".22"/>
-              <!-- Gold collar -->
-              <path d="M395 182 Q445 170 495 182 L490 208 Q445 198 400 208 Z" fill="#C9923A"/>
-              <!-- Vertical embroidery (center) -->
-              <line x1="445" y1="200" x2="445" y2="540" stroke="#E8B86D" stroke-width="2.5" class="embroidery" opacity=".5"/>
-              <line x1="433" y1="200" x2="433" y2="540" stroke="#E8B86D" stroke-width="1" class="embroidery" opacity=".3"/>
-              <line x1="457" y1="200" x2="457" y2="540" stroke="#E8B86D" stroke-width="1" class="embroidery" opacity=".3"/>
-              <!-- Horizontal gold bands (Keswa signature) -->
-              <path d="M400 280 Q445 270 490 280" fill="none" stroke="#E8B86D" stroke-width="2" class="embroidery" opacity=".45"/>
-              <path d="M398 290 Q445 280 492 290" fill="none" stroke="#C9923A" stroke-width=".8" opacity=".3"/>
-              <path d="M400 370 Q445 360 490 370" fill="none" stroke="#E8B86D" stroke-width="2" class="embroidery" opacity=".4"/>
-              <path d="M400 378 Q445 368 490 378" fill="none" stroke="#C9923A" stroke-width=".8" opacity=".3"/>
-              <path d="M400 470 Q445 460 490 470" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery" opacity=".35"/>
-              <!-- Diamond motif center chest -->
-              <path d="M434 248 L445 226 L456 248 L445 270 Z" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery" opacity=".5"/>
-              <circle cx="445" cy="248" r="4" fill="#E8B86D" opacity=".4"/>
-
-              <!-- Right arm (down, sleeve) -->
-              <path d="M495 210 L522 380" stroke="#8B2E1A" stroke-width="28" stroke-linecap="round"/>
-              <!-- Right hand -->
-              <ellipse cx="525" cy="394" rx="18" ry="14" fill="url(#skinRG)"/>
-
-              <!-- Left arm (extended toward groom) -->
-              <path d="M395 210 Q330 255 285 300" stroke="#8B2E1A" stroke-width="26" stroke-linecap="round" fill="none"/>
-              <!-- Left hand -->
-              <ellipse cx="280" cy="308" rx="19" ry="14" fill="url(#skinRG)"/>
-            </g>
-
-            <!-- ═══ JOINED HANDS (center, ~x=300, y=308) ═══ -->
-            <g id="joined-hands" transform="translate(300, 308)">
-              <!-- Henna-covered joining area -->
-              <ellipse cx="0" cy="0" rx="42" ry="18" fill="url(#skinRG)" opacity=".7"/>
-              <!-- Henna pattern -->
-              <path d="M-28 0 Q-14 -8 0 0 Q14 8 28 0" fill="none" stroke="#8B2E1A" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>
-              <path d="M-20 4 Q0 -5 20 4" fill="none" stroke="#8B2E1A" stroke-width="1" opacity=".4" stroke-linecap="round"/>
-              <circle cx="-8" cy="-3" r="2" fill="#8B2E1A" opacity=".4"/>
-              <circle cx="8" cy="-3" r="2" fill="#8B2E1A" opacity=".4"/>
-              <circle cx="0" cy="4" r="2" fill="#8B2E1A" opacity=".4"/>
-
-              <!-- Heart above joined hands -->
-              <path d="M-14 -38 C-14 -54 0 -60 0 -44 C0 -60 14 -54 14 -38 C14 -22 0 -10 0 -7 C0 -10 -14 -22 -14 -38Z"
-                    fill="#C0522A" opacity=".75"/>
-              <path d="M-10 -42 C-10 -50 0 -53 0 -44 C0 -53 10 -50 10 -42" fill="rgba(255,255,255,.12)"/>
-
-              <!-- Sparkles / animated stars around hands -->
-              <g class="hand-sparkle" style="--sd:2.2s;--sdelay:0s">
-                <polygon points="-52,-18 -50,-12 -44,-12 -48,-8 -46,-2 -52,-6 -58,-2 -56,-8 -60,-12 -54,-12"
-                         fill="#E8B86D" transform="scale(.6)"/>
+              <!-- ── Decorative top stars ── -->
+              <g fill="#F0C870" opacity=".65" filter="url(#glow-f)">
+                <polygon points="260,18 262,26 270,26 264,31 266,39 260,34 254,39 256,31 250,26 258,26"
+                  transform="scale(.62)" />
+                <polygon points="96,44 98,51 105,51 100,55 102,62 96,58 90,62 92,55 87,51 94,51"
+                  transform="scale(.52)" />
+                <polygon points="424,40 426,47 433,47 428,51 430,58 424,54 418,58 420,51 415,47 422,47"
+                  transform="scale(.52)" />
               </g>
-              <g class="hand-sparkle" style="--sd:1.9s;--sdelay:.7s">
-                <polygon points="52,-15 54,-9 60,-9 56,-5 58,1 52,-3 46,1 48,-5 44,-9 50,-9"
-                         fill="#E8B86D" transform="scale(.55)"/>
+
+              <!-- ════════════════════════
+                 GROOM  (left, x~130)
+                 ════════════════════════ -->
+              <g id="groom-fig" filter="url(#fig-shadow)">
+
+                <!-- ─ Chechia hat ─ -->
+                <!-- Hat base brim -->
+                <ellipse cx="132" cy="104" rx="33" ry="12" fill="#5E160A" />
+                <!-- Hat body conical -->
+                <path d="M100 106 Q115 82 132 72 Q149 82 164 106 Z" fill="#9C2814" />
+                <!-- Hat highlight -->
+                <path d="M118 100 Q132 78 146 100" fill="rgba(255,200,180,.12)" />
+                <!-- Brim strip -->
+                <rect x="100" y="102" width="64" height="8" rx="4" fill="#6A120A" />
+                <rect x="102" y="102" width="60" height="3" rx="1.5" fill="#882010" opacity=".6" />
+                <!-- Tassel cord -->
+                <path d="M164 96 Q180 80 192 70" fill="none" stroke="#C9923A" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <circle cx="194" cy="68" r="5.5" fill="url(#gLD)" />
+                <!-- Tassel threads -->
+                <line x1="194" y1="74" x2="190" y2="90" stroke="#E8B86D" stroke-width="1.2" opacity=".8" />
+                <line x1="194" y1="74" x2="196" y2="90" stroke="#C9923A" stroke-width="1" opacity=".6" />
+                <line x1="194" y1="74" x2="198" y2="88" stroke="#E8B86D" stroke-width=".8" opacity=".5" />
+
+                <!-- ─ Hair (sides peek below hat) ─ -->
+                <path d="M100 112 Q106 125 104 140" fill="none" stroke="#241610" stroke-width="5"
+                  stroke-linecap="round" />
+                <path d="M164 112 Q160 125 162 140" fill="none" stroke="#241610" stroke-width="5"
+                  stroke-linecap="round" />
+
+                <!-- ─ Head / face (turned ~20° toward bride) ─ -->
+                <ellipse cx="136" cy="144" rx="31" ry="35" fill="url(#sRG)" filter="url(#face-soft)" />
+                <!-- Cheek shadow -->
+                <ellipse cx="122" cy="148" rx="12" ry="10" fill="rgba(160,100,50,.12)" />
+                <!-- Ear left -->
+                <ellipse cx="106" cy="147" rx="9" ry="11" fill="#D4A070" />
+                <ellipse cx="106" cy="147" rx="5" ry="6.5" fill="#C89060" />
+                <!-- ─ Eyes ─ -->
+                <!-- Left eye (almond, partially hidden) -->
+                <path d="M116 133 Q121 130 127 132 Q125 138 121 138 Q116 138 116 133Z" fill="#1A1408" />
+                <ellipse cx="122" cy="134" rx="3" ry="3.5" fill="#2E1E10" />
+                <circle cx="124" cy="132" r="1.4" fill="rgba(255,255,255,.5)" />
+                <!-- Right eye (more visible, facing right) -->
+                <path d="M138 131 Q145 128 152 130 Q150 137 146 137 Q138 137 138 131Z" fill="#1A1408" />
+                <ellipse cx="145" cy="133" rx="3.5" ry="3.5" fill="#2E1E10" />
+                <circle cx="147" cy="131" r="1.5" fill="rgba(255,255,255,.5)" />
+                <!-- Eyelashes (upper) -->
+                <path d="M138 131 Q145 127 152 130" fill="none" stroke="#0E0A06" stroke-width="1.2" />
+                <path d="M116 133 Q121 129 127 132" fill="none" stroke="#0E0A06" stroke-width="1" />
+                <!-- Eyebrows -->
+                <path d="M115 127 Q122 123 129 125" fill="none" stroke="#3A2010" stroke-width="2.2"
+                  stroke-linecap="round" />
+                <path d="M137 124 Q145 120 153 123" fill="none" stroke="#3A2010" stroke-width="2.2"
+                  stroke-linecap="round" />
+                <!-- ─ Nose ─ -->
+                <path d="M131 152 Q136 160 141 153" fill="none" stroke="#A07848" stroke-width="1.6"
+                  stroke-linecap="round" />
+                <ellipse cx="131" cy="155" rx="4" ry="2.5" fill="rgba(180,120,60,.15)" />
+                <ellipse cx="141" cy="153" rx="4" ry="2.5" fill="rgba(180,120,60,.15)" />
+                <!-- ─ Mouth / smile ─ -->
+                <path d="M126 163 Q136 172 146 164" fill="none" stroke="#A07848" stroke-width="2"
+                  stroke-linecap="round" />
+                <!-- Lower lip -->
+                <path d="M126 163 Q136 168 146 164" fill="rgba(200,140,80,.2)" />
+                <!-- Moustache (thin) -->
+                <path d="M125 157 Q136 153 147 157" fill="rgba(50,30,10,.25)" />
+                <!-- Beard shadow -->
+                <path d="M108 168 Q136 185 160 169" fill="rgba(40,24,10,.18)" />
+
+                <!-- ─ Neck ─ -->
+                <rect x="124" y="176" width="22" height="22" rx="5" fill="#D4A070" />
+
+                <!-- ─ Jebba robe body ─ -->
+                <path d="M85 196 Q132 183 185 196 L202 572 Q132 588 62 572 Z" fill="url(#jG)" />
+                <!-- Robe lighter left-side highlight -->
+                <path d="M85 196 Q110 190 132 183 L118 572 Q90 582 62 572 Z" fill="rgba(100,160,255,.07)" />
+                <!-- Gold collar band -->
+                <path d="M85 196 Q132 183 185 196 L180 224 Q132 212 88 224 Z" fill="url(#gLD)" />
+                <!-- Collar detail lines -->
+                <path d="M90 198 Q132 187 180 198" fill="none" stroke="rgba(255,240,200,.4)" stroke-width=".8" />
+                <!-- Center panel stripe -->
+                <rect x="125" y="222" width="14" height="342" rx="4" fill="rgba(232,180,100,.12)" />
+                <!-- Embroidery vertical lines -->
+                <line x1="132" y1="215" x2="132" y2="560" stroke="#E8B86D" stroke-width="2.2" class="embroidery"
+                  opacity=".45" />
+                <line x1="122" y1="215" x2="122" y2="560" stroke="#C9923A" stroke-width="1" class="embroidery"
+                  opacity=".28" />
+                <line x1="142" y1="215" x2="142" y2="560" stroke="#C9923A" stroke-width="1" class="embroidery"
+                  opacity=".28" />
+                <!-- Chest diamond motif -->
+                <path d="M122 258 L132 235 L142 258 L132 281 Z" fill="none" stroke="#E8B86D" stroke-width="1.4"
+                  class="embroidery" opacity=".55" />
+                <circle cx="132" cy="258" r="4.5" fill="#E8B86D" opacity=".35" />
+                <!-- Horizontal bands -->
+                <path d="M88 300 Q132 290 180 300" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery"
+                  opacity=".4" />
+                <path d="M86 308 Q132 298 182 308" fill="none" stroke="#C9923A" stroke-width=".7" opacity=".25" />
+                <path d="M88 430 Q132 420 180 430" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery"
+                  opacity=".38" />
+                <!-- Diamond band motif repeated -->
+                <path d="M112 344 L119 332 L126 344 L119 356 Z" fill="none" stroke="#C9923A" stroke-width="1"
+                  opacity=".35" />
+                <path d="M138 344 L145 332 L152 344 L145 356 Z" fill="none" stroke="#C9923A" stroke-width="1"
+                  opacity=".35" />
+
+                <!-- ─ Left arm (resting, sleeve down) ─ -->
+                <path d="M85 224 L62 400" stroke="#163A90" stroke-width="30" stroke-linecap="round" />
+                <!-- Sleeve cuff -->
+                <rect x="48" y="393" width="30" height="12" rx="6" fill="url(#gLD)" opacity=".7" />
+                <!-- Left hand -->
+                <ellipse cx="63" cy="414" rx="18" ry="13" fill="url(#sRG)" />
+                <!-- Fingers hint -->
+                <path d="M52 410 Q55 420 58 424" fill="none" stroke="#C8905A" stroke-width="2.5"
+                  stroke-linecap="round" />
+                <path d="M58 408 Q62 419 64 424" fill="none" stroke="#C8905A" stroke-width="2.5"
+                  stroke-linecap="round" />
+                <path d="M65 408 Q68 419 70 424" fill="none" stroke="#C8905A" stroke-width="2.5"
+                  stroke-linecap="round" />
+
+                <!-- ─ Right arm (reaching toward bride) ─ -->
+                <path d="M182 224 Q238 265 272 312" stroke="#163A90" stroke-width="28" stroke-linecap="round"
+                  fill="none" />
+                <!-- Sleeve cuff -->
+                <ellipse cx="278" cy="316" rx="16" ry="10" fill="url(#gLD)" opacity=".65" />
+                <!-- Right hand (reaching) -->
+                <ellipse cx="282" cy="326" rx="18" ry="13" fill="url(#sRG)" />
               </g>
-              <g class="hand-sparkle" style="--sd:2.8s;--sdelay:1.4s">
-                <polygon points="0,-72 2,-65 9,-65 4,-61 6,-54 0,-58 -6,-54 -4,-61 -9,-65 -2,-65"
-                         fill="#F5D9A8" transform="scale(.5)"/>
+
+              <!-- ════════════════════════
+                 BRIDE  (right, x~390)
+                 ════════════════════════ -->
+              <g id="bride-fig" filter="url(#fig-shadow)">
+
+                <!-- ─ Tajj crown headdress ─ -->
+                <!-- Crown base band -->
+                <path d="M360 106 Q392 94 424 106 L422 122 Q392 110 362 122 Z" fill="url(#gLD)" />
+                <!-- Crown arch -->
+                <path d="M358 112 Q392 88 426 112" fill="none" stroke="url(#gLD)" stroke-width="3.5" />
+                <!-- Crown points (upright) -->
+                <path d="M365 110 L361 90 L371 102 Z" fill="url(#gLD)" />
+                <path d="M380 104 L376 83 L386 96 Z" fill="url(#gLD)" />
+                <path d="M392 100 L389 78 L399 91 Z" fill="url(#gLD)" />
+                <path d="M405 103 L402 82 L412 95 Z" fill="url(#gLD)" />
+                <path d="M418 108 L416 88 L426 100 Z" fill="url(#gLD)" />
+                <!-- Gem stones on crown -->
+                <circle cx="365" cy="108" r="5" fill="#E8B86D" />
+                <circle cx="381" cy="102" r="6" fill="#C9923A" />
+                <circle cx="392" cy="98" r="7" fill="#E8B86D" />
+                <circle cx="405" cy="101" r="6" fill="#C9923A" />
+                <circle cx="419" cy="107" r="5" fill="#E8B86D" />
+                <!-- Gem sparkle -->
+                <circle cx="365" cy="107" r="2" fill="rgba(255,255,255,.65)" />
+                <circle cx="392" cy="97" r="2.5" fill="rgba(255,255,255,.65)" />
+                <circle cx="419" cy="106" r="2" fill="rgba(255,255,255,.65)" />
+                <!-- Side ornaments -->
+                <path d="M362 118 L346 132 Q340 148 346 158" fill="none" stroke="url(#gLD)" stroke-width="1.5" />
+                <circle cx="344" cy="160" r="5" fill="url(#gLD)" />
+                <path d="M422 118 L438 132 Q444 148 438 158" fill="none" stroke="url(#gLD)" stroke-width="1.5" />
+                <circle cx="440" cy="160" r="5" fill="url(#gLD)" />
+
+                <!-- ─ Veil (layered, animated) ─ -->
+                <path class="bride-veil" d="M358 118 L332 270 Q392 252 452 270 L428 118" fill="url(#vG)" />
+                <path class="bride-veil" d="M360 118 L336 285 Q392 267 448 285 L426 118" fill="none"
+                  stroke="rgba(201,146,58,.15)" stroke-width="1.2" />
+                <!-- Veil edge lace trim -->
+                <path class="bride-veil" d="M332 270 Q392 252 452 270" fill="none" stroke="rgba(201,146,58,.3)"
+                  stroke-width="1.5" stroke-dasharray="3,5" />
+
+                <!-- ─ Hair ─ -->
+                <!-- Hair bun / updo at back -->
+                <ellipse cx="392" cy="125" rx="34" ry="10" fill="url(#hRG)" opacity=".6" />
+
+                <!-- ─ Head / face (turned ~20° toward groom) ─ -->
+                <ellipse cx="390" cy="148" rx="31" ry="35" fill="url(#sRG)" filter="url(#face-soft)" />
+                <!-- Cheek blush -->
+                <ellipse cx="374" cy="155" rx="10" ry="6" fill="#E09878" opacity=".22" />
+                <ellipse cx="406" cy="152" rx="9" ry="6" fill="#E09878" opacity=".18" />
+                <!-- Ear right -->
+                <ellipse cx="420" cy="152" rx="9" ry="11" fill="#D4A070" />
+                <ellipse cx="420" cy="152" rx="5" ry="6.5" fill="#C89060" />
+                <!-- Earring -->
+                <path d="M420 162 Q422 170 420 178" fill="none" stroke="url(#gLD)" stroke-width="1.8" />
+                <ellipse cx="420" cy="181" rx="5" ry="7" fill="url(#gLD)" opacity=".85" />
+                <circle cx="420" cy="181" r="2" fill="rgba(255,255,255,.5)" />
+
+                <!-- ─ Eyes ─ -->
+                <!-- Left eye (facing groom side) -->
+                <path d="M370 138 Q377 135 384 137 Q382 144 378 144 Q370 144 370 138Z" fill="#1A1408" />
+                <ellipse cx="377" cy="140" rx="3.5" ry="3.5" fill="#2E1E10" />
+                <circle cx="379" cy="138" r="1.4" fill="rgba(255,255,255,.55)" />
+                <!-- Right eye -->
+                <path d="M393 135 Q401 132 408 135 Q406 141 402 141 Q393 141 393 135Z" fill="#1A1408" />
+                <ellipse cx="401" cy="137" rx="3.5" ry="3.5" fill="#2E1E10" />
+                <circle cx="403" cy="135" r="1.5" fill="rgba(255,255,255,.55)" />
+                <!-- Kohl liner (both eyes) -->
+                <path d="M368 139 Q377 135 384 137" fill="none" stroke="#120E08" stroke-width="1.1" opacity=".7" />
+                <path d="M393 136 Q401 132 409 135" fill="none" stroke="#120E08" stroke-width="1.1" opacity=".7" />
+                <!-- Eyelashes upper -->
+                <path d="M370 138 Q377 134 384 137" fill="none" stroke="#0A0806" stroke-width="1.4" />
+                <path d="M393 135 Q401 131 408 135" fill="none" stroke="#0A0806" stroke-width="1.4" />
+                <!-- Eyebrows (arched, thinner) -->
+                <path d="M368 131 Q378 126 385 129" fill="none" stroke="#3A2010" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <path d="M392 128 Q401 123 409 127" fill="none" stroke="#3A2010" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <!-- ─ Nose ─ -->
+                <path d="M384 156 Q390 164 396 157" fill="none" stroke="#A07848" stroke-width="1.5"
+                  stroke-linecap="round" />
+                <ellipse cx="384" cy="159" rx="3.5" ry="2" fill="rgba(180,120,60,.12)" />
+                <ellipse cx="396" cy="157" rx="3.5" ry="2" fill="rgba(180,120,60,.12)" />
+                <!-- ─ Lips ─ -->
+                <!-- Upper lip -->
+                <path d="M376 167 Q382 163 390 165 Q398 163 404 167" fill="rgba(190,80,60,.35)" stroke="#A85040"
+                  stroke-width=".8" />
+                <!-- Lower lip -->
+                <path d="M376 167 Q390 175 404 167" fill="rgba(210,100,75,.28)" />
+                <!-- Smile lines subtle -->
+                <path d="M374 165 Q376 172 378 170" fill="none" stroke="rgba(160,100,60,.25)" stroke-width="1" />
+                <path d="M406 165 Q405 172 402 170" fill="none" stroke="rgba(160,100,60,.25)" stroke-width="1" />
+
+                <!-- ─ Neck ─ -->
+                <rect x="380" y="180" width="20" height="22" rx="5" fill="#D4A070" />
+                <!-- Necklace -->
+                <path d="M363 196 Q390 210 418 196" fill="none" stroke="url(#gLD)" stroke-width="2.4" />
+                <!-- Pendant center -->
+                <ellipse cx="390" cy="213" rx="10" ry="8" fill="url(#gLD)" />
+                <circle cx="390" cy="213" r="4" fill="#F5EDD6" opacity=".7" />
+                <!-- Side necklace gems -->
+                <circle cx="367" cy="200" r="4" fill="url(#gLD)" />
+                <circle cx="413" cy="200" r="4" fill="url(#gLD)" />
+                <circle cx="376" cy="207" r="3" fill="#E8B86D" />
+                <circle cx="404" cy="207" r="3" fill="#E8B86D" />
+
+                <!-- ─ Keswa el Kbira robe ─ -->
+                <path d="M348 200 Q390 186 432 200 L452 572 Q390 590 328 572 Z" fill="url(#kG)" />
+                <!-- Robe right-highlight -->
+                <path d="M430 200 Q450 195 465 210 L452 572 Q440 580 428 575 Z" fill="rgba(255,80,60,.06)" />
+                <!-- Gold chest brocade panel -->
+                <path d="M348 200 Q390 186 432 200 L428 355 Q390 368 352 355 Z" fill="#C9923A" opacity=".20" />
+                <!-- Gold collar band -->
+                <path d="M348 200 Q390 186 432 200 L428 228 Q390 216 352 228 Z" fill="url(#gLD)" />
+                <!-- Collar detail -->
+                <path d="M352 202 Q390 190 428 202" fill="none" stroke="rgba(255,245,210,.4)" stroke-width=".8" />
+                <!-- Center panel -->
+                <rect x="382" y="226" width="16" height="340" rx="5" fill="rgba(232,180,100,.10)" />
+                <!-- Embroidery vertical lines -->
+                <line x1="390" y1="220" x2="390" y2="560" stroke="#E8B86D" stroke-width="2.4" class="embroidery"
+                  opacity=".48" />
+                <line x1="378" y1="220" x2="378" y2="560" stroke="#C9923A" stroke-width="1" class="embroidery"
+                  opacity=".30" />
+                <line x1="402" y1="220" x2="402" y2="560" stroke="#C9923A" stroke-width="1" class="embroidery"
+                  opacity=".30" />
+                <!-- Chest diamond motif -->
+                <path d="M380 268 L390 244 L400 268 L390 292 Z" fill="none" stroke="#E8B86D" stroke-width="1.5"
+                  class="embroidery" opacity=".55" />
+                <circle cx="390" cy="268" r="5" fill="#E8B86D" opacity=".35" />
+                <!-- Horizontal bands (signature Keswa) -->
+                <path d="M352 308 Q390 296 428 308" fill="none" stroke="#E8B86D" stroke-width="2" class="embroidery"
+                  opacity=".45" />
+                <path d="M350 318 Q390 306 430 318" fill="none" stroke="#C9923A" stroke-width=".7" opacity=".28" />
+                <path d="M352 400 Q390 388 428 400" fill="none" stroke="#E8B86D" stroke-width="2" class="embroidery"
+                  opacity=".42" />
+                <path d="M350 410 Q390 398 430 410" fill="none" stroke="#C9923A" stroke-width=".7" opacity=".25" />
+                <path d="M352 490 Q390 480 428 490" fill="none" stroke="#E8B86D" stroke-width="1.5" class="embroidery"
+                  opacity=".35" />
+                <!-- Repeated small motif at hip -->
+                <path d="M366 356 L374 342 L382 356 L374 370 Z" fill="none" stroke="#C9923A" stroke-width="1"
+                  opacity=".38" />
+                <path d="M398 356 L406 342 L414 356 L406 370 Z" fill="none" stroke="#C9923A" stroke-width="1"
+                  opacity=".38" />
+
+                <!-- ─ Right arm (resting, sleeve down) ─ -->
+                <path d="M432 228 L456 402" stroke="#6A1010" stroke-width="30" stroke-linecap="round" />
+                <!-- Sleeve cuff -->
+                <rect x="442" y="395" width="30" height="12" rx="6" fill="url(#gLD)" opacity=".65" />
+                <!-- Right hand -->
+                <ellipse cx="457" cy="416" rx="18" ry="13" fill="url(#sRG)" />
+                <!-- Henna pattern on right hand -->
+                <path d="M448 412 Q457 406 466 412" fill="none" stroke="#7A1E10" stroke-width="1.2" opacity=".5" />
+                <circle cx="457" cy="417" r="2.5" fill="#8B2E1A" opacity=".4" />
+
+                <!-- ─ Left arm (reaching toward groom) ─ -->
+                <path d="M350 228 Q300 268 262 318" stroke="#6A1010" stroke-width="28" stroke-linecap="round"
+                  fill="none" />
+                <!-- Sleeve cuff -->
+                <ellipse cx="257" cy="322" rx="16" ry="10" fill="url(#gLD)" opacity=".6" />
+                <!-- Left hand -->
+                <ellipse cx="254" cy="332" rx="18" ry="13" fill="url(#sRG)" />
               </g>
-              <g class="hand-sparkle" style="--sd:2s;--sdelay:.4s">
-                <circle cx="-62" cy="10" r="3.5" fill="#C9923A"/>
+
+              <!-- ════════════════════════
+                 JOINED HANDS + HEART
+                 ════════════════════════ -->
+              <g id="joined-hands" transform="translate(268, 330)">
+                <!-- Henna hands overlap -->
+                <ellipse cx="0" cy="0" rx="38" ry="16" fill="url(#sRG)" opacity=".75" />
+                <!-- Henna detail on top -->
+                <path d="M-25 0 Q-12 -9 0 -1 Q12 7 25 0" fill="none" stroke="#8B2E1A" stroke-width="1.6" opacity=".5"
+                  stroke-linecap="round" />
+                <path d="M-18 4 Q0 -6 18 4" fill="none" stroke="#8B2E1A" stroke-width=".9" opacity=".38"
+                  stroke-linecap="round" />
+                <circle cx="-6" cy="-3" r="2" fill="#8B2E1A" opacity=".38" />
+                <circle cx="6" cy="-3" r="2" fill="#8B2E1A" opacity=".38" />
+                <!-- Gold ring hint -->
+                <ellipse cx="-10" cy="2" rx="4" ry="2" fill="none" stroke="#C9923A" stroke-width="1.5" opacity=".6" />
+                <ellipse cx="10" cy="2" rx="4" ry="2" fill="none" stroke="#C9923A" stroke-width="1.5" opacity=".6" />
+
+                <!-- Floating heart -->
+                <g class="hand-sparkle" style="--sd:3s;--sdelay:0s">
+                  <path
+                    d="M-12 -40 C-12 -54 0 -60 0 -46 C0 -60 12 -54 12 -40 C12 -26 0 -14 0 -10 C0 -14 -12 -26 -12 -40Z"
+                    fill="#C0522A" opacity=".8" />
+                  <path d="M-9 -44 C-9 -52 0 -55 0 -46 C0 -55 9 -52 9 -44" fill="rgba(255,255,255,.15)" />
+                </g>
+
+                <!-- Sparkles around hands -->
+                <g class="hand-sparkle" style="--sd:2.3s;--sdelay:0.2s">
+                  <polygon points="-50,-16 -48,-10 -42,-10 -46,-6 -44,0 -50,-4 -56,0 -54,-6 -58,-10 -52,-10"
+                    fill="#E8B86D" transform="scale(.55)" />
+                </g>
+                <g class="hand-sparkle" style="--sd:2.0s;--sdelay:.9s">
+                  <polygon points="50,-13 52,-7 58,-7 54,-3 56,3 50,-1 44,3 46,-3 42,-7 48,-7" fill="#E8B86D"
+                    transform="scale(.5)" />
+                </g>
+                <g class="hand-sparkle" style="--sd:2.6s;--sdelay:1.6s">
+                  <polygon points="0,-66 2,-59 9,-59 4,-55 6,-48 0,-52 -6,-48 -4,-55 -9,-59 -2,-59" fill="#F5D9A8"
+                    transform="scale(.48)" />
+                </g>
+                <g class="hand-sparkle" style="--sd:1.8s;--sdelay:.5s">
+                  <circle cx="-58" cy="8" r="3.5" fill="#C9923A" />
+                </g>
+                <g class="hand-sparkle" style="--sd:2.4s;--sdelay:1.2s">
+                  <circle cx="58" cy="8" r="3" fill="#C9923A" />
+                </g>
               </g>
-              <g class="hand-sparkle" style="--sd:2.5s;--sdelay:1s">
-                <circle cx="62" cy="8" r="3" fill="#C9923A"/>
+
+              <!-- ── Jasmine garland at mid-body ── -->
+              <path d="M100 420 Q195 388 268 394 Q342 388 440 420" fill="none" stroke="#5A8A7A" stroke-width="1.5"
+                opacity=".3" stroke-dasharray="3,9" />
+              <circle cx="168" cy="384" r="6.5" fill="white" opacity=".5" />
+              <circle cx="268" cy="392" r="7.5" fill="white" opacity=".5" />
+              <circle cx="370" cy="385" r="6.5" fill="white" opacity=".5" />
+              <circle cx="218" cy="381" r="4.5" fill="white" opacity=".38" />
+              <circle cx="318" cy="382" r="4.5" fill="white" opacity=".38" />
+
+              <!-- ── Ground / floor shadow ── -->
+              <ellipse cx="270" cy="580" rx="195" ry="14" fill="rgba(0,0,0,.32)" />
+              <!-- Floor reflection gradient -->
+              <rect x="75" y="575" width="390" height="25" fill="url(#flG)" opacity=".4" />
+            </svg>
+          </div><!-- /#couple-svg-wrap -->
+        </div><!-- /#heritage-content -->
+      </div><!-- /#scene-heritage -->
+
+    </div><!-- /#scroll-pin -->
+  </div><!-- /#scroll-stories -->
+
+  <!-- =============================== MAIN CONTENT =============================== -->
+  <main id="site-content">
+
+    <!-- ─── STORY ─── -->
+    <section id="story">
+      <div class="section-head">
+        <div class="eyebrow" data-i18n="story_eyebrow">A Little Backstory</div>
+        <h2 data-i18n="story_title">How It Began</h2>
+        <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="story-grid stagger">
+        <p data-i18n="story_p1">
+          What started as a quiet afternoon in the medina, browsing through Tunisian crafts and
+          jasmine garlands, grew into something extraordinary. They found each other among the
+          saffron and henna, the call to prayer and the sea breeze — and knew.
+        </p>
+        <p data-i18n="story_p2">
+          Six seasons later, surrounded by the warmth of family and the fragrance of jasmine,
+          they now invite you to witness the beginning of forever.
+        </p>
+        <!-- Arabic poetic line -->
+        <div class="story-arabic" data-i18n="story_arabic">قصتنا بدأت في الياسمين</div>
+        <!-- {{COUPLE_NAMES}} signature -->
+        <div class="story-signature f-script">{{COUPLE_NAMES}}</div>
+      </div>
+    </section>
+
+    <!-- ─── DETAILS / TIMELINE ─── -->
+    <section id="details" class="reveal">
+      <div class="section-head">
+        <div class="eyebrow" data-i18n="details_eyebrow">Save The Date</div>
+        <h2 data-i18n="details_title">Wedding Day Schedule</h2>
+        <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="timeline stagger">
+        <!-- {{T1_TIME}} Ceremony -->
+        <div class="t-item">
+          <span class="t-dot"></span>
+          <div class="t-time" data-i18n="t1_time">{{T1_TIME}}</div>
+          <h3 data-i18n="t1_title">Aqd al-Nikah (Ceremony)</h3>
+          <!-- FIELD: venue_name -->
+          <p data-i18n="t1_desc">{{VENUE_NAME}} — Traditional Tunisian ceremony with recitation and blessings.</p>
+        </div>
+        <!-- {{T2_TIME}} Zaffa -->
+        <div class="t-item">
+          <span class="t-dot"></span>
+          <div class="t-time" data-i18n="t2_time">{{T2_TIME}}</div>
+          <h3 data-i18n="t2_title">Zaffa &amp; Celebration</h3>
+          <p data-i18n="t2_desc">The joyful procession of the bride, with mzwed music and ululations.</p>
+        </div>
+        <!-- {{T3_TIME}} Banquet -->
+        <div class="t-item">
+          <span class="t-dot"></span>
+          <div class="t-time" data-i18n="t3_time">{{T3_TIME}}</div>
+          <h3 data-i18n="t3_title">Banquet &amp; Festivities</h3>
+          <p data-i18n="t3_desc">A lavish dinner with Tunisian cuisine, music and dancing until dawn.</p>
+        </div>
+        <!-- Dress Code -->
+        <div class="t-item">
+          <span class="t-dot"></span>
+          <div class="t-time" data-i18n="t4_time">Dress Code</div>
+          <h3 data-i18n="t4_title">Traditional Elegance</h3>
+          <p data-i18n="t4_desc">Traditional Tunisian attire welcomed and celebrated. Semi-formal also welcomed.</p>
+        </div>
+      </div>
+
+      <!-- FIELD: venue_name / venue_address -->
+      <div class="venue-card reveal">
+        <div class="eyebrow" data-i18n="venue_eyebrow">Venue</div>
+        <h3 data-i18n="venue_name">{{VENUE_NAME}}</h3>
+        <p data-i18n="venue_address">{{VENUE_ADDRESS}}</p>
+        <a class="btn gold" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="venue_btn">Get Directions</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ─── GALLERY ─── -->
+    <section id="gallery" class="reveal">
+      <div class="section-head">
+        <div class="eyebrow" data-i18n="gallery_eyebrow">Our Moments</div>
+        <h2 data-i18n="gallery_title">Gallery</h2>
+        <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="gallery-grid">
+        <!-- FIELD: gallery_photo_1 — swap tile-art-bg with <img class="tile-art"> for real photo -->
+        <div class="tile" id="tile-1">
+          <div class="tile-art-bg tile-art"></div>
+          <!-- SVG art placeholder: "The Proposal" moon scene -->
+          <div class="tile-placeholder">
+            <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <circle cx="44" cy="16" r="12" fill="rgba(245,237,214,.6)" />
+              <circle cx="50" cy="11" r="11" fill="rgba(14,36,88,.7)" />
+              <!-- Two silhouettes under moon -->
+              <ellipse cx="22" cy="48" rx="7" ry="9" fill="rgba(245,237,214,.5)" />
+              <ellipse cx="38" cy="48" rx="7" ry="9" fill="rgba(245,237,214,.5)" />
+              <line x1="29" y1="44" x2="31" y2="44" stroke="rgba(245,237,214,.6)" stroke-width="2" />
+            </svg>
+            <span>{{PHOTO_1}}</span>
+          </div>
+          <div class="tile-overlay"></div>
+          <div class="tile-cap" data-i18n="g1">The Proposal</div>
+        </div>
+
+        <!-- FIELD: gallery_photo_2 -->
+        <div class="tile" id="tile-2">
+          <div class="tile-art-bg tile-art"></div>
+          <!-- SVG: Henna hand art (Engagement/Khotba) -->
+          <div class="tile-placeholder">
+            <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <path d="M30 52 Q18 44 14 32 Q10 20 20 16 Q26 14 30 20 Q34 14 40 16 Q50 20 46 32 Q42 44 30 52Z"
+                fill="rgba(245,237,214,.4)" stroke="rgba(201,146,58,.6)" stroke-width="1.2" />
+              <path d="M24 30 Q30 22 36 30" fill="none" stroke="rgba(201,146,58,.7)" stroke-width="1.2" />
+              <circle cx="30" cy="35" r="3" fill="rgba(201,146,58,.6)" />
+              <path d="M22 38 Q30 42 38 38" fill="none" stroke="rgba(201,146,58,.5)" stroke-width="1" />
+            </svg>
+            <span>{{PHOTO_2}}</span>
+          </div>
+          <div class="tile-overlay"></div>
+          <div class="tile-cap" data-i18n="g2">Engagement (Khotba)</div>
+        </div>
+
+        <!-- FIELD: gallery_photo_3 -->
+        <div class="tile" id="tile-3">
+          <div class="tile-art-bg tile-art"></div>
+          <!-- SVG: Walking together / jasmine -->
+          <div class="tile-placeholder">
+            <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <!-- Two jasmine flowers -->
+              <g transform="translate(18,28) scale(.7)">
+                <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(0)" />
+                <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(72)" />
+                <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(144)" />
+                <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(216)" />
+                <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(288)" />
+                <circle cx="0" cy="0" r="5" fill="rgba(201,146,58,.8)" />
               </g>
-            </g><!-- /#joined-hands -->
-
-            <!-- Jasmine garland between couple at mid-body -->
-            <path d="M120 400 Q220 365 300 372 Q380 365 480 400"
-                  fill="none" stroke="#5A8A7A" stroke-width="1.8" opacity=".35" stroke-dasharray="4,10"/>
-            <circle cx="185" cy="367" r="7" fill="white" opacity=".55"/>
-            <circle cx="300" cy="370" r="8" fill="white" opacity=".55"/>
-            <circle cx="415" cy="367" r="7" fill="white" opacity=".55"/>
-            <circle cx="242" cy="363" r="5" fill="white" opacity=".4"/>
-            <circle cx="358" cy="363" r="5" fill="white" opacity=".4"/>
-
-            <!-- Ground shadow -->
-            <ellipse cx="300" cy="565" rx="210" ry="15" fill="rgba(0,0,0,.28)"/>
-          </svg>
-        </div><!-- /#couple-svg-wrap -->
-      </div><!-- /#heritage-content -->
-    </div><!-- /#scene-heritage -->
-
-  </div><!-- /#scroll-pin -->
-</div><!-- /#scroll-stories -->
-
-<!-- =============================== MAIN CONTENT =============================== -->
-<main id="site-content">
-
-  <!-- ─── STORY ─── -->
-  <section id="story" class="reveal">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="story_eyebrow">A Little Backstory</div>
-      <h2 data-i18n="story_title">How It Began</h2>
-      <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
-    </div>
-
-    <div class="story-grid stagger">
-      <p data-i18n="story_p1">
-        What started as a quiet afternoon in the medina, browsing through Tunisian crafts and
-        jasmine garlands, grew into something extraordinary. They found each other among the
-        saffron and henna, the call to prayer and the sea breeze — and knew.
-      </p>
-      <p data-i18n="story_p2">
-        Six seasons later, surrounded by the warmth of family and the fragrance of jasmine,
-        they now invite you to witness the beginning of forever.
-      </p>
-      <!-- Arabic poetic line -->
-      <div class="story-arabic" data-i18n="story_arabic">قصتنا بدأت في الياسمين</div>
-      <!-- {{COUPLE_NAMES}} signature -->
-      <div class="story-signature f-script">{{COUPLE_NAMES}}</div>
-    </div>
-  </section>
-
-  <!-- ─── DETAILS / TIMELINE ─── -->
-  <section id="details" class="reveal">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="details_eyebrow">Save The Date</div>
-      <h2 data-i18n="details_title">Wedding Day Schedule</h2>
-      <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
-    </div>
-
-    <div class="timeline stagger">
-      <!-- {{T1_TIME}} Ceremony -->
-      <div class="t-item">
-        <span class="t-dot"></span>
-        <div class="t-time" data-i18n="t1_time">{{T1_TIME}}</div>
-        <h3 data-i18n="t1_title">Aqd al-Nikah (Ceremony)</h3>
-        <!-- FIELD: venue_name -->
-        <p data-i18n="t1_desc">{{VENUE_NAME}} — Traditional Tunisian ceremony with recitation and blessings.</p>
-      </div>
-      <!-- {{T2_TIME}} Zaffa -->
-      <div class="t-item">
-        <span class="t-dot"></span>
-        <div class="t-time" data-i18n="t2_time">{{T2_TIME}}</div>
-        <h3 data-i18n="t2_title">Zaffa &amp; Celebration</h3>
-        <p data-i18n="t2_desc">The joyful procession of the bride, with mzwed music and ululations.</p>
-      </div>
-      <!-- {{T3_TIME}} Banquet -->
-      <div class="t-item">
-        <span class="t-dot"></span>
-        <div class="t-time" data-i18n="t3_time">{{T3_TIME}}</div>
-        <h3 data-i18n="t3_title">Banquet &amp; Festivities</h3>
-        <p data-i18n="t3_desc">A lavish dinner with Tunisian cuisine, music and dancing until dawn.</p>
-      </div>
-      <!-- Dress Code -->
-      <div class="t-item">
-        <span class="t-dot"></span>
-        <div class="t-time" data-i18n="t4_time">Dress Code</div>
-        <h3 data-i18n="t4_title">Traditional Elegance</h3>
-        <p data-i18n="t4_desc">Traditional Tunisian attire welcomed and celebrated. Semi-formal also welcomed.</p>
-      </div>
-    </div>
-
-    <!-- FIELD: venue_name / venue_address -->
-    <div class="venue-card reveal">
-      <div class="eyebrow" data-i18n="venue_eyebrow">Venue</div>
-      <h3 data-i18n="venue_name">{{VENUE_NAME}}</h3>
-      <p data-i18n="venue_address">{{VENUE_ADDRESS}}</p>
-      <a class="btn gold" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
-        <span data-i18n="venue_btn">Get Directions</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ─── GALLERY ─── -->
-  <section id="gallery" class="reveal">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="gallery_eyebrow">Our Moments</div>
-      <h2 data-i18n="gallery_title">Gallery</h2>
-      <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
-    </div>
-
-    <div class="gallery-grid">
-      <!-- FIELD: gallery_photo_1 — swap tile-art-bg with <img class="tile-art"> for real photo -->
-      <div class="tile" id="tile-1">
-        <div class="tile-art-bg tile-art"></div>
-        <!-- SVG art placeholder: "The Proposal" moon scene -->
-        <div class="tile-placeholder">
-          <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <circle cx="44" cy="16" r="12" fill="rgba(245,237,214,.6)"/>
-            <circle cx="50" cy="11" r="11" fill="rgba(14,36,88,.7)"/>
-            <!-- Two silhouettes under moon -->
-            <ellipse cx="22" cy="48" rx="7" ry="9" fill="rgba(245,237,214,.5)"/>
-            <ellipse cx="38" cy="48" rx="7" ry="9" fill="rgba(245,237,214,.5)"/>
-            <line x1="29" y1="44" x2="31" y2="44" stroke="rgba(245,237,214,.6)" stroke-width="2"/>
-          </svg>
-          <span>{{PHOTO_1}}</span>
+              <g transform="translate(42,26) scale(.65)">
+                <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(36)" />
+                <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(108)" />
+                <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(180)" />
+                <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(252)" />
+                <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(324)" />
+                <circle cx="0" cy="0" r="4.5" fill="rgba(201,146,58,.8)" />
+              </g>
+              <!-- Heart -->
+              <path d="M26 16 C26 10 34 10 34 16 C34 22 30 28 30 28 C30 28 26 22 26 16Z" fill="rgba(192,82,42,.65)" />
+            </svg>
+            <span>{{PHOTO_3}}</span>
+          </div>
+          <div class="tile-overlay"></div>
+          <div class="tile-cap" data-i18n="g3">Together</div>
         </div>
-        <div class="tile-overlay"></div>
-        <div class="tile-cap" data-i18n="g1">The Proposal</div>
-      </div>
 
-      <!-- FIELD: gallery_photo_2 -->
-      <div class="tile" id="tile-2">
-        <div class="tile-art-bg tile-art"></div>
-        <!-- SVG: Henna hand art (Engagement/Khotba) -->
-        <div class="tile-placeholder">
-          <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <path d="M30 52 Q18 44 14 32 Q10 20 20 16 Q26 14 30 20 Q34 14 40 16 Q50 20 46 32 Q42 44 30 52Z"
-                  fill="rgba(245,237,214,.4)" stroke="rgba(201,146,58,.6)" stroke-width="1.2"/>
-            <path d="M24 30 Q30 22 36 30" fill="none" stroke="rgba(201,146,58,.7)" stroke-width="1.2"/>
-            <circle cx="30" cy="35" r="3" fill="rgba(201,146,58,.6)"/>
-            <path d="M22 38 Q30 42 38 38" fill="none" stroke="rgba(201,146,58,.5)" stroke-width="1"/>
-          </svg>
-          <span>{{PHOTO_2}}</span>
+        <!-- FIELD: gallery_photo_4 -->
+        <div class="tile" id="tile-4">
+          <div class="tile-art-bg tile-art"></div>
+          <!-- SVG: Eight-pointed star / "Forever" motif -->
+          <div class="tile-placeholder">
+            <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <polygon points="30,4 34,18 48,18 37,26 41,40 30,32 19,40 23,26 12,18 26,18" fill="rgba(232,184,109,.55)"
+                stroke="rgba(201,146,58,.6)" stroke-width="1" />
+              <polygon points="30,14 33,22 41,22 35,27 37,35 30,30 23,35 25,27 19,22 27,22"
+                fill="rgba(245,237,214,.4)" />
+              <circle cx="30" cy="30" r="4" fill="rgba(201,146,58,.8)" />
+              <circle cx="30" cy="56" r="2.5" fill="rgba(201,146,58,.5)" />
+              <circle cx="8" cy="44" r="2" fill="rgba(201,146,58,.4)" />
+              <circle cx="52" cy="44" r="2" fill="rgba(201,146,58,.4)" />
+            </svg>
+            <span>{{PHOTO_4}}</span>
+          </div>
+          <div class="tile-overlay"></div>
+          <div class="tile-cap" data-i18n="g4">Forever Starts Here</div>
         </div>
-        <div class="tile-overlay"></div>
-        <div class="tile-cap" data-i18n="g2">Engagement (Khotba)</div>
-      </div>
+      </div><!-- /.gallery-grid -->
+    </section>
 
-      <!-- FIELD: gallery_photo_3 -->
-      <div class="tile" id="tile-3">
-        <div class="tile-art-bg tile-art"></div>
-        <!-- SVG: Walking together / jasmine -->
-        <div class="tile-placeholder">
-          <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <!-- Two jasmine flowers -->
-            <g transform="translate(18,28) scale(.7)">
-              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(0)"/>
-              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(72)"/>
-              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(144)"/>
-              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(216)"/>
-              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(288)"/>
-              <circle cx="0" cy="0" r="5" fill="rgba(201,146,58,.8)"/>
-            </g>
-            <g transform="translate(42,26) scale(.65)">
-              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(36)"/>
-              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(108)"/>
-              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(180)"/>
-              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(252)"/>
-              <ellipse cx="0" cy="-10" rx="5" ry="9" fill="rgba(255,254,240,.7)" transform="rotate(324)"/>
-              <circle cx="0" cy="0" r="4.5" fill="rgba(201,146,58,.8)"/>
-            </g>
-            <!-- Heart -->
-            <path d="M26 16 C26 10 34 10 34 16 C34 22 30 28 30 28 C30 28 26 22 26 16Z" fill="rgba(192,82,42,.65)"/>
-          </svg>
-          <span>{{PHOTO_3}}</span>
-        </div>
-        <div class="tile-overlay"></div>
-        <div class="tile-cap" data-i18n="g3">Together</div>
-      </div>
-
-      <!-- FIELD: gallery_photo_4 -->
-      <div class="tile" id="tile-4">
-        <div class="tile-art-bg tile-art"></div>
-        <!-- SVG: Eight-pointed star / "Forever" motif -->
-        <div class="tile-placeholder">
-          <svg width="56" height="56" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <polygon points="30,4 34,18 48,18 37,26 41,40 30,32 19,40 23,26 12,18 26,18"
-                     fill="rgba(232,184,109,.55)" stroke="rgba(201,146,58,.6)" stroke-width="1"/>
-            <polygon points="30,14 33,22 41,22 35,27 37,35 30,30 23,35 25,27 19,22 27,22"
-                     fill="rgba(245,237,214,.4)"/>
-            <circle cx="30" cy="30" r="4" fill="rgba(201,146,58,.8)"/>
-            <circle cx="30" cy="56" r="2.5" fill="rgba(201,146,58,.5)"/>
-            <circle cx="8" cy="44" r="2" fill="rgba(201,146,58,.4)"/>
-            <circle cx="52" cy="44" r="2" fill="rgba(201,146,58,.4)"/>
-          </svg>
-          <span>{{PHOTO_4}}</span>
-        </div>
-        <div class="tile-overlay"></div>
-        <div class="tile-cap" data-i18n="g4">Forever Starts Here</div>
-      </div>
-    </div><!-- /.gallery-grid -->
-  </section>
-
-  <!-- ─── RSVP ─── -->
-  <section id="rsvp" class="reveal">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="rsvp_eyebrow">Kindly Reply</div>
-      <h2 data-i18n="rsvp_title">RSVP</h2>
-      <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
-      <!-- FIELD: rsvp_deadline -->
-      <p style="color:var(--ink-soft);font-size:1rem;margin-top:12px;" data-i18n="rsvp_note">
-        We would be honoured by your presence — please respond by {{RSVP_DEADLINE}}.
-      </p>
-    </div>
-
-    <form class="rsvp-box" id="rsvp-form" novalidate>
-      <!-- FIELD: guest_name -->
-      <div class="field">
-        <label data-i18n="f_name">Full Name</label>
-        <input type="text" required data-i18n-ph="f_name_ph" placeholder="Your name" autocomplete="name">
-      </div>
-      <!-- FIELD: guest_email -->
-      <div class="field">
-        <label data-i18n="f_email">Email</label>
-        <input type="email" required placeholder="you@example.com" autocomplete="email">
-      </div>
-      <!-- FIELD: attendance -->
-      <div class="field">
-        <label data-i18n="f_attend">Will you attend?</label>
-        <div class="attend-row">
-          <button type="button" class="attend-opt" data-val="yes" data-i18n="f_yes">Joyfully Accept</button>
-          <button type="button" class="attend-opt" data-val="no"  data-i18n="f_no">Regretfully Decline</button>
-        </div>
-      </div>
-      <!-- FIELD: guest_count -->
-      <div class="field">
-        <label data-i18n="f_guests">Number of Guests</label>
-        <select autocomplete="off">
-          <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
-        </select>
-      </div>
-      <!-- FIELD: message -->
-      <div class="field">
-        <label data-i18n="f_msg">Message for the Couple (optional)</label>
-        <textarea placeholder="Leave a wish..." data-i18n-ph="f_msg"></textarea>
-      </div>
-      <button type="submit" class="btn henna" id="rsvp-submit">
-        <span data-i18n="f_submit">Send RSVP</span>
-      </button>
-
-      <div class="thankyou" id="thankyou">
-        <div class="f-script" style="font-size:2rem;color:var(--henna);" data-i18n="thanks_title">Shukran! Thank you!</div>
-        <p style="color:var(--ink-soft);margin-top:8px;font-size:1rem;" data-i18n="thanks_body">
-          Your response has been received with joy. We cannot wait to celebrate with you.
+    <!-- ─── RSVP ─── -->
+    <section id="rsvp" class="reveal">
+      <div class="section-head">
+        <div class="eyebrow" data-i18n="rsvp_eyebrow">Kindly Reply</div>
+        <h2 data-i18n="rsvp_title">RSVP</h2>
+        <img class="zellige-divider-img" src="assets/zellige-divider.svg" alt="" aria-hidden="true">
+        <!-- FIELD: rsvp_deadline -->
+        <p style="color:var(--ink-soft);font-size:1rem;margin-top:12px;" data-i18n="rsvp_note">
+          We would be honoured by your presence — please respond by {{RSVP_DEADLINE}}.
         </p>
       </div>
-    </form>
-  </section>
 
-</main><!-- /#site-content -->
+      <form class="rsvp-box" id="rsvp-form" novalidate>
+        <!-- FIELD: guest_name -->
+        <div class="field">
+          <label data-i18n="f_name">Full Name</label>
+          <input type="text" required data-i18n-ph="f_name_ph" placeholder="Your name" autocomplete="name">
+        </div>
+        <!-- FIELD: guest_email -->
+        <div class="field">
+          <label data-i18n="f_email">Email</label>
+          <input type="email" required placeholder="you@example.com" autocomplete="email">
+        </div>
+        <!-- FIELD: attendance -->
+        <div class="field">
+          <label data-i18n="f_attend">Will you attend?</label>
+          <div class="attend-row">
+            <button type="button" class="attend-opt" data-val="yes" data-i18n="f_yes">Joyfully Accept</button>
+            <button type="button" class="attend-opt" data-val="no" data-i18n="f_no">Regretfully Decline</button>
+          </div>
+        </div>
+        <!-- FIELD: guest_count -->
+        <div class="field">
+          <label data-i18n="f_guests">Number of Guests</label>
+          <select autocomplete="off">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5+</option>
+          </select>
+        </div>
+        <!-- FIELD: message -->
+        <div class="field">
+          <label data-i18n="f_msg">Message for the Couple (optional)</label>
+          <textarea placeholder="Leave a wish..." data-i18n-ph="f_msg"></textarea>
+        </div>
+        <button type="submit" class="btn henna" id="rsvp-submit">
+          <span data-i18n="f_submit">Send RSVP</span>
+        </button>
 
-<!-- =============================== FOOTER =============================== -->
-<footer id="footer">
-  <!-- FIELD: couple_names / hashtag -->
-  <div class="foot-script f-script">{{COUPLE_NAMES}}</div>
-  <div class="foot-hashtag" data-i18n="hashtag">#{{HASHTAG}}</div>
+        <div class="thankyou" id="thankyou">
+          <div class="f-script" style="font-size:2rem;color:var(--henna);" data-i18n="thanks_title">Shukran! Thank you!
+          </div>
+          <p style="color:var(--ink-soft);margin-top:8px;font-size:1rem;" data-i18n="thanks_body">
+            Your response has been received with joy. We cannot wait to celebrate with you.
+          </p>
+        </div>
+      </form>
+    </section>
 
-  <div class="countdown" id="countdown" aria-live="polite" aria-label="Countdown to wedding day">
-    <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-lab" data-i18n="cd_days">Days</div></div>
-    <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-lab" data-i18n="cd_hours">Hours</div></div>
-    <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-lab" data-i18n="cd_mins">Minutes</div></div>
-    <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-lab" data-i18n="cd_secs">Seconds</div></div>
-  </div>
+  </main><!-- /#site-content -->
 
-  <nav class="foot-links">
-    <a href="#story"   data-i18n="nav_story">Our Story</a>
-    <a href="#details" data-i18n="nav_details">Details</a>
-    <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
-    <a href="#rsvp"    data-i18n="nav_rsvp">RSVP</a>
-  </nav>
+  <!-- =============================== FOOTER =============================== -->
+  <footer id="footer">
+    <!-- FIELD: couple_names / hashtag -->
+    <div class="foot-script f-script">{{COUPLE_NAMES}}</div>
+    <div class="foot-hashtag" data-i18n="hashtag">#{{HASHTAG}}</div>
 
-  <div class="credit">Designed &amp; Developed by <b>Usama Ghaffar</b> — Frontend Developer</div>
-</footer>
+    <div class="countdown" id="countdown" aria-live="polite" aria-label="Countdown to wedding day">
+      <div class="cd-box">
+        <div class="cd-num" id="cd-days">00</div>
+        <div class="cd-lab" data-i18n="cd_days">Days</div>
+      </div>
+      <div class="cd-box">
+        <div class="cd-num" id="cd-hours">00</div>
+        <div class="cd-lab" data-i18n="cd_hours">Hours</div>
+      </div>
+      <div class="cd-box">
+        <div class="cd-num" id="cd-mins">00</div>
+        <div class="cd-lab" data-i18n="cd_mins">Minutes</div>
+      </div>
+      <div class="cd-box">
+        <div class="cd-num" id="cd-secs">00</div>
+        <div class="cd-lab" data-i18n="cd_secs">Seconds</div>
+      </div>
+    </div>
 
-<!-- Falling petals layer -->
-<div id="petals" aria-hidden="true"></div>
+    <nav class="foot-links">
+      <a href="#story" data-i18n="nav_story">Our Story</a>
+      <a href="#details" data-i18n="nav_details">Details</a>
+      <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#rsvp" data-i18n="nav_rsvp">RSVP</a>
+    </nav>
 
-<!-- Back to top -->
-<button id="to-top" type="button" aria-label="Back to top">
-  <svg width="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" aria-hidden="true">
-    <path d="M12 19V5M5 12l7-7 7 7"/>
-  </svg>
-</button>
+    <div class="credit">Designed &amp; Developed by <b>Usama Ghaffar</b> — Frontend Developer</div>
+  </footer>
 
-<script src="script.js"></script>
+  <!-- Falling petals layer -->
+  <div id="petals" aria-hidden="true"></div>
+
+  <!-- Back to top -->
+  <button id="to-top" type="button" aria-label="Back to top">
+    <svg width="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
 </body>
+
 </html>
